@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VSC study map</title>
+<meta name="claude:search" content="An interactive study map for variations in sex characteristics (VSCs) in a medical school reproduction and development course. Students follow a clickable decision tree from karyotype to uterus to testosterone, filter the differential, open stage-by-stage condition profiles, follow mechanism flow diagrams, click enzymes on a steroid pathway, compare look-alike conditions, and test themselves with clinical cases. Clean teal and white study-guide layout, similar to a flowchart or differential diagnosis algorithm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1618);--ink:light-dark(#10232a,#e4eff0);--mute:light-dark(#4a5f65,#9db2b7);--band:#0e3b43;--line:light-dark(#d3e1e3,#263c41);--soft:light-dark(#eef6f6,#132428);--card:light-dark(#ffffff,#10201f);--acc:light-dark(#d9411f,#ff7c5c);--xx:light-dark(#0f766e,#3fd6c2);--xy:light-dark(#4338ca,#a9b6ff);--sc:light-dark(#a8540a,#f7bd45);--up:light-dark(#c2410c,#ff9a57);--dn:light-dark(#1d4ed8,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:8px}
+h3{font-size:19px;font-weight:800}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+.xx{--k:var(--xx)}.xy{--k:var(--xy)}.sc{--k:var(--sc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<style id="gate-css">
+body.locked>:not(#gate){display:none!important}
+#gate{display:none}
+body.locked #gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:32px max(16px,env(safe-area-inset-left,0px));background:#0e3b43;color:#e6f3f3;font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+#gate .gp{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
+#gate h1{font:800 28px/1.1 Manrope,system-ui,sans-serif;color:#fff;margin:0}
+#gate .ey{font-size:14px;color:#b8d8da}
+#gate label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:#cfe6e7}
+#gate input{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #2f6670;border-radius:8px;background:#fff;color:#10232a}
+#gate input:focus-visible,#gate button:focus-visible{outline:3px solid #ffb39f;outline-offset:2px}
+#gate button{font:inherit;font-weight:700;background:#ffb39f;color:#0e3b43;border:0;border-radius:8px;padding:11px;min-height:44px;cursor:pointer}
+#gate .err{color:#ffb39f;font-weight:700;margin:0}
+</style>
+<script>try{var t=+localStorage.getItem('rdvsc-auth');if(!(t&&Date.now()-t<12*3600*1000))document.documentElement.classList.add('lock-pending')}catch(e){document.documentElement.classList.add('lock-pending')}</script>
+</head>
+<body>
+<div id="gate"><div class="gp">
+<div class="ey">R&amp;D 2026 · Variations in sex characteristics</div>
+<h1>VSC study map</h1>
+<p style="margin:0;color:#b8d8da">Sign in with the username and password from your course announcement.</p>
+<label for="gUser">Username<input id="gUser" type="text" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+<label for="gPass">Password<input id="gPass" type="password" autocomplete="current-password"></label>
+<p class="err" id="gErr" hidden>That username or password is not right. Check them and try again.</p>
+<button id="gBtn" type="button">Sign in</button>
+</div></div>
+<script>if(document.documentElement.classList.contains('lock-pending'))document.body.classList.add('locked');</script>
+
+
+<style>
+#top{background:var(--band);color:#eaf6f6;padding-bottom:28px}
+#top h1{font-size:clamp(34px,5vw,52px);font-weight:800;color:#fff}
+#top .lede{color:#b8d8da;margin-top:10px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.nav a{color:#fff;text-decoration:none;border:1px solid #2f6670;border-radius:999px;padding:8px 14px;font-size:15px}
+.nav a:hover{background:#174f59}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.rule{background:#134850;border-radius:10px;padding:14px 16px}
+.rule b{display:block;color:#fff;font-family:Manrope,sans-serif;font-size:16px;margin-bottom:4px}
+.rule p{margin:0;font-size:15.5px;color:#cfe6e7}
+.rule em{color:#ffb39f;font-style:normal;font-weight:700}
+</style>
+<header id="top" class="band">
+<div class="wrap">
+<h1>Variations in sex characteristics</h1>
+<p class="lede">A study map for the R&amp;D block. Start where the patient starts — atypical genitalia at birth or primary amenorrhea later — and follow the karyotype. Click any condition in the tree for its stage-by-stage profile.</p>
+<nav class="nav" aria-label="Sections">
+<a href="#map">Decision tree</a><a href="#pathway">Steroid pathway</a><a href="#timing">When they present</a><a href="#contrasts">Key contrasts</a><a href="#branch">Compare a branch</a><a href="#mech">Mechanism maps</a><a href="#cases">Self-test</a><a href="build-the-patient/" style="background:#ffb39f;color:#0e3b43;border-color:#ffb39f;font-weight:700">Build the patient →</a>
+</nav>
+<div class="rules">
+<div class="rule"><b>Three hormones, three jobs</b><p><em>Testosterone</em> keeps the Wolffian ducts. <em>DHT</em> (5α-reductase type 2) virilizes the external genitalia and prostate. <em>AMH</em> from Sertoli cells removes Müllerian structures.</p></div>
+<div class="rule"><b>Working testes → no uterus</b><p>If testes make AMH, the uterus regresses — whatever happens to androgens. The exception is gonadal dysgenesis: no AMH, so a uterus forms.</p></div>
+<div class="rule"><b>The 12-week rule</b><p>Androgen before ~12 weeks → labioscrotal fusion. After 12 weeks → clitoromegaly only. Androgens never remove a uterus.</p></div>
+<div class="rule"><b>Direction by karyotype</b><p>46,XX VSCs tend toward <em>over</em>-virilization. 46,XY VSCs tend toward <em>under</em>-virilization. Sex-chromosome VSCs usually mean reduced gonadal hormone production.</p></div>
+</div>
+</div>
+</header>
+
+<style>
+#map{background:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:4px 0 18px}
+.fg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fg>span{font-weight:700;font-size:15px;margin-right:4px;color:var(--mute)}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#clear{border:0;background:none;text-decoration:underline;color:var(--mute);min-height:44px}
+#fcount{font-size:15px;color:var(--mute)}
+.fc{--ln:light-dark(#1d2b30,#9db2b7);min-width:1060px;padding:4px 2px 8px}
+.hint{display:none;font-size:14px;color:var(--mute);margin:0 0 6px}
+@media(max-width:1100px){.hint{display:block}}
+.bx{position:relative;border-radius:10px;padding:10px 12px;text-align:center;font-weight:700;line-height:1.25}
+.gr{background:light-dark(#c9cdcf,#3a4447);color:var(--ink);font-size:15.5px}
+.top{max-width:430px;margin:0 auto}
+.kar{background:var(--k);color:#fff;font-family:Manrope,sans-serif;font-size:26px;padding:12px}
+:root[data-theme=dark] .kar,.kar{color:light-dark(#fff,#0c1618)}
+.kar.small{font-size:17px}
+.dnl{width:2px;height:22px;background:var(--ln);margin:0 auto;position:relative}
+.dnl::after,.lv>.kid>.bx::before,.cx::after{content:"";position:absolute;border:6px solid transparent;border-top-color:var(--ln)}
+.dnl::after{bottom:-6px;left:-5px;border-width:7px 6px 0}
+.lv{display:flex}
+.kid{position:relative;padding:22px 7px 0}
+.kid::before,.kid::after{content:"";position:absolute;top:0;width:50%;height:22px;border-top:2px solid var(--ln)}
+.kid::before{right:50%}.kid::after{left:50%;border-left:2px solid var(--ln)}
+.kid:first-child::before,.kid:last-child::after{border-top:0}
+.kid:only-child::before{border:0}
+.kid:last-child:not(:only-child)::after{border:0}.kid:last-child:not(:only-child)::before{border-right:2px solid var(--ln)}
+.lv>.kid>.bx::before{top:-7px;left:calc(50% - 6px);border-width:7px 6px 0}
+.stk{position:relative;margin:12px 0 0 6px;padding-left:20px}
+.stk::before{content:"";position:absolute;left:0;top:-12px;bottom:var(--b,40px);border-left:2px solid var(--ln)}
+.cx{position:relative;display:block;width:100%;margin-bottom:12px;border:1.5px solid color-mix(in srgb,var(--k) 45%,transparent);background:color-mix(in srgb,var(--k) 16%,var(--card));color:var(--ink);border-radius:10px;padding:10px 10px;text-align:center;font-size:14.5px;line-height:1.35;min-height:44px;transition:opacity .2s,box-shadow .2s}
+.cx::before{content:"";position:absolute;left:-20px;top:50%;width:14px;border-top:2px solid var(--ln)}
+.cx::after{left:-7px;top:calc(50% - 5px);border-width:6px 0 6px 7px;border-color:transparent transparent transparent var(--ln)}
+.cx strong{display:block;font-size:15.5px;margin-bottom:2px}
+.cx span{display:block}
+.cx:hover{box-shadow:0 0 0 2px var(--k)}
+.cx[aria-current=true]{box-shadow:0 0 0 3px var(--k)}
+.cx.dim{opacity:.25}
+.cx.hit{box-shadow:0 0 0 2px var(--k)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
+.yl{background:light-dark(#f2d64b,#4a3f0f);color:light-dark(#2a2205,#f6eab0);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.yl b{display:block}
+#det{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--card);border-left:5px solid var(--k,var(--line));box-shadow:-12px 0 40px rgba(0,0,0,.18);padding:18px 20px 28px;overflow:auto;z-index:20;transform:translateX(105%);transition:transform .25s ease;visibility:hidden}
+#det.open{transform:none;visibility:visible}
+#det h3{font-size:24px;color:var(--k);padding-right:48px}
+#x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
+.kb{display:inline-block;font-size:13px;font-weight:700;color:var(--k);border:1.5px solid var(--k);border-radius:999px;padding:1px 9px;margin:8px 6px 0 0}
+.clue{background:var(--soft);border-left:4px solid var(--acc);padding:10px 12px;margin:14px 0;border-radius:0 8px 8px 0}
+.clue b{color:var(--acc)}
+.stages{list-style:none;margin:0;padding:0}
+.stages li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}
+.stages li b{font-size:14px;color:var(--mute)}
+@media(max-width:420px){.stages li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.note{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act{border:1.5px solid var(--k);color:var(--k);background:none;border-radius:8px;padding:8px 12px;min-height:44px;font-size:15px;font-weight:600}
+.empty{color:var(--mute)}
+</style>
+<section id="map" class="band">
+<div class="wrap">
+<h2>Decision tree</h2>
+<p class="lede">Karyotype first, then: is there a uterus? Then: is testosterone high or low? Click any condition box for its full profile; use the clue filters to narrow the tree.</p>
+<div class="filters" id="filters"></div>
+<p class="hint">Scroll sideways to see the whole tree.</p>
+<div class="scroll"><div class="fc" id="fc"></div></div>
+<div class="notes">
+<div class="yl"><b>Androgen timing (46,XX)</b>Before 12 weeks → labioscrotal fusion. After 12 weeks → clitoromegaly only.</div>
+<div class="yl"><b>Puberty clue</b>Virilizes at puberty → 5α-RD or 17β-HSD3. Breasts at puberty → CAIS.</div>
+<div class="yl"><b>Not on this tree</b>46,XY with 21-OHD has typical genitalia: found on newborn screen or in adrenal crisis.</div>
+</div>
+</div>
+</section>
+<aside id="det" aria-live="polite" aria-label="Condition details"></aside>
+
+<style>
+#pathway .pw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){#pathway .pw{grid-template-columns:minmax(0,1fr)}}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(96px,1fr) 52px) minmax(80px,.8fr);grid-auto-rows:auto;align-items:center;min-width:600px;row-gap:2px}
+.sg .hd{font-size:13.5px;font-weight:700;color:var(--mute);text-align:center;padding-bottom:6px}
+.st{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:7px 6px;text-align:center;font-size:14px;font-weight:600;line-height:1.2;position:relative}
+.st.up{border-color:var(--up);background:light-dark(#fff1e8,#2b1a10);color:var(--up)}
+.st.dn{border-color:var(--dn);background:light-dark(#edf2ff,#121b33);color:var(--dn);opacity:.85}
+.st.up::after{content:"↑";position:absolute;right:5px;top:3px;font-size:13px}
+.st.dn::after{content:"↓";position:absolute;right:5px;top:3px;font-size:13px}
+.ez{display:flex;align-items:center;justify-content:center;min-height:34px}
+.ez button,.ez i{font-style:normal;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 8px;min-height:32px;border:1.5px solid var(--line);background:var(--bg);white-space:nowrap}
+.ez button{border-color:var(--acc);color:var(--acc)}
+.ez button[aria-pressed=true]{background:var(--acc);color:#fff}
+.ez i{color:var(--mute)}
+.v{flex-direction:column}
+.v::before{content:"";width:2px;height:8px;background:var(--line)}
+#pinfo{background:var(--soft);border-radius:12px;padding:18px}
+#pinfo h3{margin-bottom:6px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;margin-top:12px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1.5px solid}
+.leg .u::before{border-color:var(--up)}.leg .d::before{border-color:var(--dn)}
+</style>
+<section id="pathway" class="band">
+<div class="wrap">
+<h2>Steroid pathway</h2>
+<p class="lede">Every adrenal VSC follows one rule: low cortisol → no feedback → ↑ACTH → precursors pile up above the block and spill into any open branch. Click an enzyme to see the condition it causes, how it presents, and what rises and falls.</p>
+<div class="pw">
+<div class="scroll"><div class="sg" id="sg"></div></div>
+<div id="pinfo"><h3>Pick an enzyme</h3><p class="empty">Orange pills are the blocks that cause VSCs taught in this block. Each pill names the condition its deficiency causes and how it presents. Aldosterone synthase is shown for orientation.</p><div class="leg"><span class="u">Accumulates / rises</span><span class="d">Falls</span></div></div>
+</div>
+</div>
+</section>
+
+<style>
+#timing .tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){#timing .tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tc{background:var(--soft);border-radius:12px;padding:14px}
+.tc h3{font-size:17px}
+.tc p{font-size:14.5px;color:var(--mute);margin:4px 0 10px}
+.tag{display:inline-block;border:1.5px solid var(--k);color:var(--k);background:var(--card);border-radius:999px;padding:6px 11px;font-size:14px;font-weight:600;margin:0 6px 6px 0;min-height:36px}
+.arrow{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--xx),var(--xy));margin:0 0 14px}
+.pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.pat div{border-left:4px solid var(--acc);padding:4px 12px;font-size:16px}
+</style>
+<section id="timing" class="band">
+<div class="wrap">
+<h2>When they present</h2>
+<p class="lede">Timing is a diagnostic clue in itself. Adrenal enzyme defects show up early; gonadal and receptor conditions wait for puberty.</p>
+<div class="arrow" aria-hidden="true"></div>
+<div class="tl" id="tl"></div>
+<div class="pat">
+<div><b>Adrenal enzyme defects</b> present early: salt-wasting crisis in the first weeks (21-OHD, 3β-HSD2) or hypertension (11β-OH, 17α-OH).</div>
+<div><b>Gonadal and receptor conditions</b> present at puberty with primary amenorrhea (CAIS, Swyer, MRKH, Turner).</div>
+<div><b>5α-RD and 17β-HSD3</b> are the two that virilize at puberty in someone often assigned female at birth.</div>
+</div>
+</div>
+</section>
+
+<style>
+#contrasts{background:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;min-height:44px;font-size:15.5px;font-weight:600}
+.tab[aria-selected=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.cmp{background:var(--card);border-radius:12px;padding:6px 0}
+.cmp table{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.cmp thead th{font-family:Manrope,sans-serif;font-size:17px}
+.cmp tbody th{font-weight:700;color:var(--mute);font-size:15px;width:22%}
+.cmp tr.key td,.cmp tr.key th{background:light-dark(#fff3ef,#2a1814)}
+.cmp tr.key th{color:var(--acc)}
+.cmp caption{text-align:left;padding:12px 14px 4px;font-size:16px}
+.cmp caption b{color:var(--acc)}
+</style>
+<section id="contrasts" class="band">
+<div class="wrap">
+<h2>Key contrasts</h2>
+<p class="lede">Pairs that look alike on purpose. The highlighted row is the branch point — the finding that separates them.</p>
+<div class="tabs" role="tablist" id="ctabs"></div>
+<div class="cmp scroll" id="cmp"></div>
+</div>
+</section>
+
+<style>
+#branch select{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;margin-bottom:14px;max-width:100%}
+.bt{border-collapse:collapse;min-width:680px;width:100%}
+.bt th,.bt td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:15px}
+.bt thead th{font-family:Manrope,sans-serif;font-size:16px;color:var(--k);border-bottom:3px solid var(--k)}
+.bt tbody th{color:var(--mute);font-size:14px;width:110px}
+</style>
+<section id="branch" class="band">
+<div class="wrap">
+<h2>Compare a branch</h2>
+<p class="lede">Conditions that share a branch, side by side across every stage. Read across a row to see what separates them.</p>
+<label for="bsel" class="lede" style="display:block;margin-bottom:6px">Branch</label>
+<select id="bsel"></select>
+<div class="scroll" id="btab"></div>
+</div>
+</section>
+
+<style>
+#mech .mg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:860px){#mech .mg{grid-template-columns:minmax(0,1fr)}}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.mchip{border:1.5px solid var(--k);color:var(--k);background:var(--card);border-radius:999px;padding:7px 12px;min-height:40px;font-size:14.5px;font-weight:600}
+.mchip[aria-pressed=true]{background:var(--k);color:light-dark(#fff,#0c1618)}
+#msvg{background:var(--soft);border-radius:14px;padding:14px}
+#msvg svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+#mtxt h3{font-size:24px;color:var(--k);margin-bottom:8px}
+#mtxt ol{padding-left:20px;margin:8px 0 14px}
+#mtxt li{margin-bottom:6px}
+.mleg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--mute);margin-top:12px}
+.mleg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid}
+.mcap{margin:0 0 8px;font-size:14px;color:var(--mute);text-align:center}
+.mx{list-style:none;padding:0;margin:6px 0 14px}
+.mx li{border-left:4px solid var(--c);padding:6px 12px;margin-bottom:10px;font-size:16px}
+.mx li b{display:block}
+.s-x{--c:light-dark(#dc2626,#f87171)}.s-fade{--c:var(--mute)}.s-part{--c:light-dark(#7c6f00,#d9c95a)}.s-chg,.s-add{--c:var(--up)}.s-n{--c:var(--ink)}
+.mleg span::before{border-color:var(--c)!important}
+.mleg span.s-fade::before{opacity:.4;border-style:dashed}
+.mleg span.s-part::before,.mleg span.s-x::before{border-style:dashed}
+</style>
+<section id="mech" class="band">
+<div class="wrap">
+<h2>Mechanism maps</h2>
+<p class="lede">Enzyme deficiencies show the whole steroid pathway with what isn’t made faded out. Everything else shows typical 46,XY or 46,XX development with what doesn’t happen faded out. The list beside each map says what’s missing and why.</p>
+<div class="mchips" id="mchips"></div>
+<div class="mg">
+<div id="msvg"></div>
+<div id="mtxt"></div>
+</div>
+</div>
+</section>
+
+<style>
+#cases{background:var(--band);color:#eaf6f6}
+#cases h2{color:#fff}
+#cases .lede{color:#b8d8da}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.cbar b{font-family:Manrope,sans-serif;font-size:22px;color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:36px;height:36px;border-radius:50%;border:1.5px solid #2f6670;background:none;color:#cfe6e7;font-size:14px;font-weight:700}
+.dot.ok{background:#2a9d8f;border-color:#2a9d8f;color:#fff}
+.dot.no{background:#b4462d;border-color:#b4462d;color:#fff}
+.dot[aria-current=true]{outline:3px solid #ffb39f;outline-offset:2px}
+.case{background:#134850;border-radius:14px;padding:clamp(16px,3vw,26px);max-width:900px}
+.case .stem{font-size:17.5px;margin:0 0 12px}
+.case .q{font-weight:700;color:#fff;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;background:#0e3b43;border:1.5px solid #2f6670;color:#eaf6f6;border-radius:10px;padding:11px 14px;margin-bottom:8px;min-height:44px;font-size:16.5px}
+.opt:hover:not(:disabled){border-color:#ffb39f}
+.opt.right{border-color:#5fd3c2;background:#14564f}
+.opt.wrong{border-color:#ff9c84;background:#4a2a24}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-top:1px solid #2f6670;padding-top:12px;font-size:16.5px}
+.fb b{color:#ffb39f}
+.cnav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.cnav button{background:#fff;color:#0e3b43;border:0;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:700}
+.cnav button.ghost{background:none;color:#fff;border:1.5px solid #2f6670}
+</style>
+<section id="cases" class="band">
+<div class="wrap">
+<h2>Self-test cases</h2>
+<p class="lede">Walk each case through the tree before you answer: karyotype → uterus → testosterone → the deciding lab. Your progress stays in this browser.</p>
+<p class="lede" style="margin-top:-8px">Want more practice? <a href="build-the-patient/" style="color:#ffb39f;font-weight:700">Build the patient</a>: assemble, diagnose and compare patients from shared finding cards.</p>
+<div class="cbar"><b id="score">0 / 14</b><div class="dots" id="dots"></div></div>
+<div class="case" id="case"></div>
+</div>
+</section>
+
+
+
+<script>
+{
+const C={
+cah21:{n:'21-Hydroxylase deficiency CAH',s:'↑17-OHP · salt loss in ~75%',k:'xx',kl:'46,XX (also 46,XY)',u:'Y',t:'hi',bp:0,salt:1,pv:0,enz:'e21',
+clue:'↑17-OHP is the key marker. Salt-wasting (~75%) brings adrenal crisis in the first weeks; simple virilizing (~25%) does not.',
+st:{utero:'CYP21A2, autosomal recessive. No cortisol → no feedback → ↑ACTH → adrenal hyperplasia. 17-OHP and progesterone pile up and are shunted through 17,20-lyase to androgens. In 46,XX the external genitalia virilize; ovaries, tubes, uterus and upper vagina are typical.',
+birth:'46,XX: clitoromegaly, fused rugated labioscrotal folds, often a single perineal opening (persistent urogenital sinus), no palpable gonads — anywhere on the Prader range. Salt-wasting virilizes more. 46,XY: typical male genitalia; found by newborn screen or in crisis.',
+labs:'↑17-OHP, ↑progesterone, ↑androgens, ↑ACTH; ↓cortisol, ↓aldosterone. Salt-wasting (large deletions, almost no enzyme): ↓Na, ↑K, hypoglycemia, dehydration, hypotension, vomiting, lethargy. Simple virilizing (point mutation, 1–2% activity): enough aldosterone to avoid salt loss. On universal newborn screening.',
+child:'Undertreated: ongoing virilization and early pubic hair and clitorophallic or penile enlargement from adrenal androgens. In 46,XY the testes stay prepubertal in size.',
+puberty:'Androgens and progesterone can suppress cycles, lowering spontaneous fertility; good glucocorticoid control improves it. Higher cesarean rates with urogenital sinus narrowing. Non-classic CAH (20–50% activity) appears later and mimics PCOS — 17-OHP is ↑ in NCCAH, typical in PCOS.',
+mgmt:'Lifelong hydrocortisone + fludrocortisone + sodium chloride; stress-dose steroids for illness, trauma, surgery. Prednisone or dexamethasone after adult height. After puberty: antiandrogens or combined estrogen–progestin pills for hyperandrogenism. Urogenital sinus surgery can be medically indicated; elective infant genital surgery is controversial.'},
+note:'90–95% of CAH. ~1:15,000 worldwide; Yup’ik ~1:131.'},
+cah11:{n:'11β-Hydroxylase deficiency CAH',s:'↑DOC · hypertension, ↓K',k:'xx',kl:'46,XX (also 46,XY)',u:'Y',t:'hi',bp:1,salt:0,pv:0,enz:'e11',
+clue:'Virilization plus hypertension. DOC acts like aldosterone, so there is salt retention instead of salt loss.',
+st:{utero:'5–8% of CAH. Block at 11β-hydroxylase → ↑ACTH → 11-deoxycorticosterone (DOC) and 11-deoxycortisol accumulate, plus extra adrenal androgens. 46,XX external genitalia virilize; internal female structures are typical.',
+birth:'46,XX: virilized genitalia like 21-OHD, uterus present. 46,XY: typical male genitalia. No salt-wasting crisis.',
+labs:'↑DOC, ↑11-deoxycortisol, ↑androgens, ↓cortisol. Salt and water retention → hypertension, low potassium. 17-OHP may also be raised (upstream), so the blood pressure and potassium separate this from 21-OHD.',
+child:'Hypertension and continuing androgen excess if untreated.',
+puberty:'Androgen excess continues without treatment.',
+mgmt:'Glucocorticoid replacement lowers ACTH and with it the DOC and androgen drive. Unlike salt-wasting 21-OHD, there is no aldosterone deficit to replace.'}},
+mat:{n:'Maternal or exogenous androgen',s:'Infant labs normal',k:'xx',kl:'46,XX',u:'Y',t:'n',bp:0,salt:0,pv:0,
+clue:'Looks identical to 21-OHD at birth, but the infant’s 17-OHP and electrolytes are normal and nothing progresses.',
+st:{utero:'Androgen crosses the placenta: maternal adrenal or ovarian tumor, luteoma, maternal CAH, placental aromatase deficiency, or ingested progestins/androgens or testosterone creams. Before ~12 weeks → labioscrotal fusion; after → clitoromegaly only.',
+birth:'Virilized 46,XX infant with a uterus. History is the clue: maternal acne, hirsutism, voice deepening or clitoromegaly during pregnancy, or a drug or cream exposure.',
+labs:'Infant adrenal labs typical: normal 17-OHP, sodium and potassium.',
+child:'Exposure ends at delivery: no further virilization, anatomy stays as it was at birth. (Separately, children in close contact with an adult’s testosterone or estradiol gel can virilize or show early puberty.)',
+puberty:'Typical ovarian puberty.',
+mgmt:'No adrenal treatment for the infant. Identify the maternal source.'}},
+mrkh:{n:'MRKH (Müllerian agenesis)',s:'Normal ovaries and T',k:'xx',kl:'46,XX',u:'N',t:'n',bp:0,salt:0,pv:0,
+clue:'Breasts and pubic hair, no uterus, 46,XX, typical female testosterone.',
+st:{utero:'Field effect: the Müllerian ducts don’t form the uterus, tubes or upper vagina. Ovaries come from the gonadal ridge, so they’re typical. The lower vagina comes from the urogenital sinus: present but short.',
+birth:'Typical female external genitalia.',
+labs:'46,XX; typical female testosterone, estradiol and progesterone. MRI is most helpful — also image the kidneys and spine.',
+child:'Usually unremarkable; associated renal, cardiac, spinal, anorectal and ear anomalies may be found.',
+puberty:'Typical breast and pubic hair development, then primary amenorrhea — the second most common cause after Turner. About 10% have an obstructed functional uterine horn → cyclic pelvic pain.',
+mgmt:'Genetic children are possible through IVF and a gestational carrier; uterine transplant is another route. Cause: no single etiology (a developmental field defect); WNT4 changes in some; chromosomal microarray finds deletions or duplications in some.'},
+note:'About 1 in 4,500–5,000 46,XX individuals.'},
+sry:{n:'SRY translocation (46,XX testicular VSC)',s:'Testes, azoospermia',k:'xx',kl:'46,XX',u:'N',t:'lo',bp:0,salt:0,pv:0,
+clue:'A 46,XX karyotype in someone with testes and typical male anatomy — SRY rode along on an X.',
+st:{utero:'SRY moves onto an X chromosome during paternal meiosis → the gonad becomes a testis. Sertoli AMH removes Müllerian structures; Leydig T keeps Wolffian ducts; DHT virilizes the external genitalia.',
+birth:'Typical male external genitalia.',
+labs:'46,XX with testes. In adulthood: mildly low testosterone, mildly ↑FSH and LH, azoospermia.',
+child:'Typical male development.',
+puberty:'Typical male puberty, body hair and musculature.',
+mgmt:'Usually found in an infertility work-up. The same mechanism explains many cases of 46,XX ovotesticular VSC.'}},
+swyer:{n:'Swyer syndrome (46,XY complete gonadal dysgenesis)',s:'Streak gonads · ↓AMH, ↓T',k:'xy',kl:'46,XY',u:'Y',t:'lo',bp:0,salt:0,pv:0,
+clue:'46,XY with a uterus: the gonads never made AMH. Gonadoblastoma risk drives gonadectomy.',
+st:{utero:'Gonads never become working testes → streak gonads. No AMH → uterus, cervix, tubes and upper vagina form. No T → Wolffian ducts regress; no DHT → typical female external genitalia.',
+birth:'Typical female genitalia; not recognized at birth.',
+labs:'46,XY. ↓T, ↓AMH, ↓estradiol; ↑FSH and LH at puberty age. SRY mutations in about 15%; also MAP3K1, DHH, NR5A1.',
+child:'Unremarkable.',
+puberty:'No breast development and primary amenorrhea: pubertal delay with high gonadotropins. Sometimes presents with a gonadoblastoma.',
+mgmt:'Prophylactic gonadectomy (high gonadoblastoma risk). Hormones for puberty: most identify as female — low-dose estradiol until menarche, then add a progestin.'}},
+pgd:{n:'46,XY partial gonadal dysgenesis',s:'Mixed ducts',k:'xy',kl:'46,XY',u:'V',t:'lo',bp:0,salt:0,pv:0,
+clue:'Some abnormal testicular tissue: low (not absent) AMH and T give a mix of Müllerian and Wolffian structures.',
+st:{utero:'Aberrant testicular development. Low AMH and T → mixed Müllerian and Wolffian structures.',
+birth:'Indeterminate external genitalia; Müllerian structures may or may not be present.',
+labs:'46,XY. AMH and T low for a testis.',
+child:'Gonadal function may fail before puberty.',
+puberty:'Some partly progress through puberty, then develop early gonadal insufficiency.',
+mgmt:'VSC team evaluation; hormone support as function fails. Related: testicular regression (“vanishing testes”) — early function gave male genitalia, Wolffian ducts and Müllerian regression, then the testis atrophied late in gestation.'}},
+cais:{n:'Complete androgen insensitivity (CAIS)',s:'High T · breasts at puberty',k:'xy',kl:'46,XY',u:'N',t:'hi',bp:0,salt:0,pv:0,
+clue:'46,XY, male-range or higher T, breasts but sparse pubic and axillary hair. Often an earlier inguinal hernia repair.',
+st:{utero:'X-linked androgen receptor gene (Xq11–12). Testes form and make AMH → no uterus, cervix or upper vagina. No AR signaling → Wolffian ducts regress and external genitalia are typical female.',
+birth:'Typical female genitalia. Testes in the abdomen, inguinal canal or labia.',
+labs:'46,XY. Testosterone at or above the typical male range (no AR feedback); LH slightly ↑; FSH usually normal. Confirm with AR gene testing.',
+child:'Inguinal hernia; a testis may be found at herniorrhaphy.',
+puberty:'T is aromatized to estradiol → typical breasts. Little or no pubic and axillary hair. Primary amenorrhea; vagina about 4–5 cm, no cervix.',
+mgmt:'Tumor risk is low through adolescence and early adulthood → defer gonadectomy until the person can decide. After gonadectomy: estradiol for those who identify as female; testosterone adds little virilization. Over 99% identify as female. Partial AIS: a spectrum of atypical genitalia; ~25% are dissatisfied with gender of rearing.'},
+note:'About 1:20,000.'},
+srd:{n:'5α-Reductase type 2 deficiency',s:'↑T:DHT · virilizes at puberty',k:'xy',kl:'46,XY',u:'N',t:'hi',bp:0,salt:0,pv:1,enz:'e5a',
+clue:'Typical T, low DHT (T:DHT ≈14:1 vs 4:1). Wolffian structures present, prostate small, virilizes at puberty.',
+st:{utero:'SRD5A2, autosomal recessive. T can’t become DHT. T alone keeps the Wolffian ducts (epididymis, vas deferens, seminal vesicles); AMH removes Müllerian structures; without DHT the external genitalia and prostate under-virilize.',
+birth:'Wide spectrum: typical female genitalia to hypospadias; urethra on the perineum or midshaft; testes inguinal, labioscrotal or abdominal.',
+labs:'46,XY. T typical male, DHT low; T:DHT about 14:1 (typical newborn 4:1).',
+child:'Undescended testes through childhood impair later spermatogenesis.',
+puberty:'Male-range T → deeper voice, more muscle, male-pattern hair; some clitorophallic enlargement; inguinal or labial testes enlarge. No breasts. Say “assigned female at birth, virilizes at puberty,” not “becomes male.”',
+mgmt:'Gender identity varies, with high rates of identity different from assigned sex — leave options open and avoid early irreversible steps such as gonadectomy. Spermatogenesis is usually impaired, but some are fertile with IUI or IVF. Some adults request testosterone or DHT (DHT isn’t available in the US).'},
+note:'More common in the Dominican Republic (“guevedoces”), Papua New Guinea, Turkey and Egypt.'},
+hsd17:{n:'17β-HSD type 3 deficiency',s:'↑androstenedione, ↓T',k:'xy',kl:'46,XY',u:'N',t:'lo',bp:0,salt:0,pv:1,enz:'e17b',
+clue:'High androstenedione with low T, normal cortisol and blood pressure; virilizes at puberty.',
+st:{utero:'The testis can’t turn androstenedione into T → little fetal T or DHT → under-virilized genitalia. AMH is normal → no Müllerian structures. Course teaching point: low fetal T leaves Wolffian derivatives underdeveloped — the contrast with 5α-RD, where T is normal and Wolffian structures are present.',
+birth:'Typical female or atypical genitalia.',
+labs:'46,XY. ↑androstenedione, ↓T in mini-puberty or adolescence (androstenedione can be normal before puberty). Low estradiol. Cortisol, aldosterone and blood pressure normal. Confirm with HSD17B3 testing.',
+child:'Inguinal hernia containing testes.',
+puberty:'Progressive virilization: clitorophallus and labioscrotal enlargement, deeper voice, more muscle, male-pattern hair.',
+mgmt:'Genetic confirmation; the same leave-options-open approach as 5α-RD.'},
+note:'Higher incidence reported in Gaza.'},
+cyp17:{n:'17α-Hydroxylase deficiency (CYP17A1)',s:'Hypertension, ↓K, pubertal delay',k:'xy',kl:'46,XY and 46,XX',u:'V',t:'lo',bp:1,salt:0,pv:0,enz:'e17a',
+clue:'Hypertension and low potassium (like 11β-OH) but low sex steroids: no virilization and no puberty.',
+st:{utero:'One enzyme, CYP17A1, does both 17α-hydroxylase and 17,20-lyase steps. Cortisol and all sex steroids are blocked; ↑ACTH pushes the open mineralocorticoid arm. 46,XY testes still make AMH → no uterus; low T → female external genitalia.',
+birth:'46,XY: typical female genitalia, no uterus. 46,XX: typical genitalia, uterus present. Corticosterone usually prevents adrenal crisis.',
+labs:'↓cortisol, ↓androgens and estrogens; ↑DOC and corticosterone, ↑ACTH → hypertension, ↓K, ↓renin. Aldosterone is often low — DOC drives the hypertension.',
+child:'Hypertension or hypokalemia may be the first finding.',
+puberty:'Pubertal delay in both karyotypes: no breast development, primary amenorrhea, with hypertension.',
+mgmt:'Glucocorticoid suppresses ACTH and the DOC excess; sex-steroid therapy from puberty.'}},
+hsd3:{n:'3β-HSD type 2 deficiency',s:'Salt-wasting · ↓T',k:'xy',kl:'46,XY (also 46,XX)',u:'N',t:'lo',bp:0,salt:1,pv:0,enz:'e3b',
+clue:'Salt-wasting like 21-OHD, but 46,XY under-virilizes. ↑DHEA can mildly virilize 46,XX.',
+st:{utero:'HSD3B2, autosomal recessive. Blocks the Δ5 → Δ4 steps in adrenal and gonad (pregnenolone → progesterone, 17-OH-pregnenolone → 17-OHP, DHEA → androstenedione), so cortisol, aldosterone and T are all low.',
+birth:'46,XY: typical female or indeterminate genitalia, testes often inguinal. 46,XX: mild virilization possible. Severe form: salt-wasting adrenal crisis.',
+labs:'↓cortisol, ↓aldosterone (↓Na, ↑K in salt-wasting), ↓T and estradiol, ↑DHEA. Confirm with HSD3B2 testing. Salt-wasting, non-salt-wasting and non-classic types.',
+child:'Inguinal hernia in 46,XY. 46,XX may show mild virilization or early puberty from DHEA converted peripherally to T.',
+puberty:'Milder forms in 46,XY: decreased virilization and gynecomastia.',
+mgmt:'Adrenal replacement as in salt-wasting CAH (glucocorticoid and mineralocorticoid); sex-steroid support as needed.'}},
+turner:{n:'Turner syndrome (45,X)',s:'Streak ovaries · short stature',k:'sc',kl:'45,X or mosaic',u:'Y',t:'lo',bp:0,salt:0,pv:0,
+clue:'Short stature, no breasts, ↑FSH/LH, ↓AMH — the most common cause of primary amenorrhea.',
+st:{utero:'45,X (about 30% mosaic, e.g., 45,X/46,XX; 7–10% have Y chromatin). Ovaries form, but accelerated oocyte apoptosis leaves fibrous streak ovaries. Uterus, tubes, vagina and external genitalia are typical female. Over 95% of 45,X embryos miscarry.',
+birth:'Typical female genitalia. Possible short broad neck, low hairline, shield chest, left-heart lesions (bicuspid aortic valve, coarctation), renal anomalies.',
+labs:'↓estradiol, ↓AMH, ↑FSH and LH (often already high in early childhood). Diagnosis needs the karyotype plus physical findings.',
+child:'Short stature is a common reason for diagnosis. High-arched palate, vision and hearing problems, nevi, nail changes, cubitus valgus.',
+puberty:'Most common cause of primary amenorrhea and pubertal delay. About 30% start puberty spontaneously; mosaics may first present with ovarian insufficiency or pregnancy loss.',
+mgmt:'Early growth hormone (about +7 cm). Low-dose estradiol to induce puberty, then estrogen + progestin for bone. Donor-egg pregnancy is possible after cardiac evaluation (aortic dissection risk). Y chromatin → gonadoblastoma risk → gonadectomy.'},
+note:'About 1:2,500 live-born females.'},
+kline:{n:'Klinefelter syndrome (47,XXY)',s:'Small firm testes · ↑FSH/LH',k:'sc',kl:'47,XXY',u:'N',t:'lo',bp:0,salt:0,pv:0,
+clue:'Tall, small firm testes, gynecomastia, low T with high FSH/LH (hypergonadotropic hypogonadism).',
+st:{utero:'Nondisjunction in meiosis I or II. Fetal testes make enough T (Wolffian ducts typical) and AMH (Müllerian ducts regress).',
+birth:'Typical male genitalia.',
+labs:'↓T, ↓inhibin, ↑FSH and LH. ↑SHBG → less free T and a higher estradiol:T ratio.',
+child:'Possible cryptorchidism and neurocognitive delay.',
+puberty:'Delayed or incomplete puberty, small firm testes, tall with a wide arm span, gynecomastia, poor muscle development.',
+mgmt:'Testosterone for secondary sex characteristics. Usually azoospermic, but microfoci of spermatogenesis may allow sperm retrieval for IVF. Higher risk of type 2 diabetes and breast cancer.'},
+note:'1 in 500–1,000 births; the most common male sex-chromosome aneuploidy.'},
+ovo:{n:'Ovotesticular VSC',s:'Any karyotype, most often 46,XX',k:'sc',kl:'Any; most often 46,XX',u:'V',t:'v',bp:0,salt:0,pv:0,
+clue:'Ovarian and testicular tissue in one person; asymmetric labioscrotal folds are a classic exam finding.',
+st:{utero:'Ovarian and testicular tissue in the same gonad (ovotestis) or opposite gonads. Most often 46,XX (SRY moved onto an X, or pro-testis genes upregulated), then 46,XX/46,XY mosaicism, then 46,XY.',
+birth:'Usually indeterminate genitalia, from typical male to typical female; asymmetric labioscrotal folds; a hypoplastic uterus and vagina are often present.',
+labs:'Karyotype can be anything; 46,XX is most common.',
+child:'Gonads may be palpable on one side only.',
+puberty:'Some with a male phenotype at birth later have painful cyclic ovulation in the scrotum.',
+mgmt:'Individualized by a VSC team using the Warne & Gillam principles.'}}
+};
+const BR=[
+{k:'xx',h:'46,XX',p:'Tends toward over-virilization',b:[['xxv','Virilized, uterus present',['cah21','cah11','mat']],['xxn','Female, no uterus',['mrkh']],['xxm','Male phenotype',['sry']]]},
+{k:'xy',h:'46,XY',p:'Tends toward under-virilization',b:[['xyu','Uterus present',['swyer','pgd']],['xyh','No uterus, high T',['cais','srd']],['xyl','No uterus, low T',['hsd17','cyp17','hsd3']]]},
+{k:'sc',h:'Sex chromosome',p:'Usually reduced gonadal hormones',b:[['scv','Karyotype is the diagnosis',['turner','kline','ovo']]]}];
+const ST=[['utero','In utero'],['birth','At birth'],['labs','Key labs'],['child','Childhood'],['puberty','Puberty'],['mgmt','Management']];
+const KL={xx:'46,XX',xy:'46,XY',sc:'Sex chromosome'};
+const F={k:'',u:'',t:'',x:''};
+const FD=[['k','Karyotype',[['xx','46,XX'],['xy','46,XY'],['sc','Sex chromosome']]],['u','Uterus',[['Y','Present'],['N','Absent']]],['t','Testosterone',[['hi','High / male range'],['lo','Low']]],['x','Clue',[['bp','Hypertension'],['salt','Salt-wasting'],['pv','Virilizes at puberty']]]];
+const $=s=>document.querySelector(s);
+const EI={cah21:['21-Hydroxylase','↑17-OHP, salt loss','virilized','ovaries, uterus'],cah11:['11β-Hydroxylase','↑DOC, hypertension','virilized','ovaries, uterus'],mat:['Maternal androgen','Normal adrenal labs','virilized','ovaries, uterus'],mrkh:['MRKH','Normal ovaries and T','typical female','ovaries, no uterus'],sry:['SRY translocation','Testes, azoospermia','typical male','testes, Wolffian'],swyer:['Swyer (CGD)','Streak gonads, ↓AMH','typical female','streaks, uterus'],pgd:['Partial GD','↓T and ↓AMH','atypical','mixed ducts'],cais:['CAIS','Male-range T; breasts','typical female','testes only'],srd:['5α-Reductase','↑T:DHT ratio','atypical (spectrum)','testes, Wolffian'],hsd17:['17β-HSD3','↑Androstenedione, ↓T','female/atypical','testes only'],cyp17:['17α-Hydroxylase','Hypertension, ↓K','typical female','testes only'],hsd3:['3β-HSD2','Salt-wasting, ↓T','female/atypical','testes, ↓Wolffian'],turner:['Turner (45,X)','Short, ↑LH/FSH, ↓AMH','typical female','streaks, uterus'],kline:['Klinefelter','47,XXY, small testes','typical male','testes, Wolffian'],ovo:['Ovotesticular','Ovary + testis tissue','atypical','often small uterus']};
+const KK={cah21:['xx','xy'],cah11:['xx','xy'],cyp17:['xy','xx'],hsd3:['xy','xx'],ovo:['sc','xx','xy']};
+const CT={cah21:'a',mat:'a',cah11:'b',cyp17:'b',cais:'c',mrkh:'c',srd:'d',swyer:'f',hsd17:'e'};
+$('#filters').innerHTML=FD.map(([g,l,o])=>`<div class="fg" role="group" aria-label="${l}"><span>${l}</span>${o.map(([v,t])=>`<button class="chip" data-g="${g}" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div>`).join('')+'<button id="clear">Clear</button><span id="fcount"></span>';
+const box=i=>`<button class="cx node" data-id="${i}"><strong>${EI[i][0]}</strong><span>${EI[i][1]}</span><span>Ext: ${EI[i][2]}</span><span>Int: ${EI[i][3]}</span></button>`;
+const stk=ids=>`<div class="stk">${ids.map(box).join('')}</div>`;
+$('#fc').innerHTML=`<div class="bx gr top">Atypical genitalia or primary amenorrhea</div><div class="dnl"></div><div class="bx gr top" style="max-width:260px">Get karyotype</div><div class="dnl"></div><div class="lv">${BR.map(c=>`<div class="kid ${c.k}" style="flex:${c.b.length>1?3:1.15} 1 0"><div class="bx kar ${c.k==='sc'?'small':''}">${c.h}</div>${c.k==='sc'?stk(c.b[0][2]):`<div class="dnl"></div><div class="lv">${c.b.map(([id,l,ids])=>`<div class="kid" style="flex:1 1 0"><div class="bx gr">${l}</div>${stk(ids)}</div>`).join('')}</div>`}</div>`).join('')}</div>`;
+const fixStk=()=>document.querySelectorAll('.stk').forEach(st=>{const last=st.lastElementChild;st.style.setProperty('--b',(last.offsetHeight/2+12)+'px')});
+const roS=new ResizeObserver(fixStk);roS.observe($('#fc'));
+function match(c,id){
+ if(F.k&&!(KK[id]||[c.k]).includes(F.k))return false;
+ if(F.u&&!(c.u===F.u||c.u==='V'))return false;
+ if(F.t&&!(c.t===F.t||c.t==='v'))return false;
+ if(F.x&&!c[F.x])return false;return true}
+function applyF(){let n=0;const on=F.k||F.u||F.t||F.x;document.querySelectorAll('.node').forEach(b=>{const m=match(C[b.dataset.id],b.dataset.id);if(m)n++;b.classList.toggle('dim',on&&!m);b.classList.toggle('hit',on&&m)});$('#fcount').textContent=on?`${n} of 15 match`:'';document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',F[b.dataset.g]===b.dataset.v))}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){F[b.dataset.g]=F[b.dataset.g]===b.dataset.v?'':b.dataset.v;applyF()}else if(e.target.id==='clear'){F.k=F.u=F.t=F.x='';applyF()}});
+function det(id){const c=C[id];const d=$('#det');d.className='open '+c.k;
+ d.innerHTML=`<button id="x" aria-label="Close">×</button><h3>${c.n}</h3><span class="kb">${c.kl}</span><span class="kb">Uterus: ${c.u==='Y'?'present':c.u==='N'?'absent':'variable'}</span><div class="clue"><b>Deciding clue.</b> ${c.clue}</div><ul class="stages">${ST.map(([k,l])=>`<li><b>${l}</b><span>${c.st[k]}</span></li>`).join('')}</ul>${c.note?`<p class="note">${c.note}</p>`:''}<div class="acts">${c.enz?`<button class="act" data-go="enz" data-e="${c.enz}">Show on pathway</button>`:''}${CT[id]?`<button class="act" data-go="ct" data-c="${CT[id]}">Compare look-alike</button>`:''}<button class="act" data-go="mm" data-id="${id}">Mechanism map</button><button class="act" data-go="br" data-id="${id}">Compare its branch</button></div>`;
+ document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id));$('#x').focus({preventScroll:true})}
+function closeD(){const d=$('#det');d.classList.remove('open');document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-current',false))}
+$('#fc').addEventListener('click',e=>{const b=e.target.closest('.node');if(b)det(b.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+$('#det').addEventListener('click',e=>{if(e.target.id==='x'){closeD();return}const b=e.target.closest('.act');if(!b)return;const g=b.dataset.go;closeD();
+ if(g==='enz'){pick(b.dataset.e);$('#pathway').scrollIntoView({behavior:'smooth'})}
+ else if(g==='ct'){showC(b.dataset.c);$('#contrasts').scrollIntoView({behavior:'smooth'})}
+ else if(g==='mm'){mshow(b.dataset.id);$('#mech').scrollIntoView({behavior:'smooth'})}
+ else{const br=BR.flatMap(c=>c.b).find(x=>x[2].includes(b.dataset.id));$('#bsel').value=br[0];bt();$('#branch').scrollIntoView({behavior:'smooth'})}});
+
+/* pathway */
+const N={chol:[1,1,'Cholesterol'],preg:[2,1,'Pregnenolone'],ohpreg:[2,2,'17-OH-pregnenolone'],dhea:[2,3,'DHEA'],prog:[3,1,'Progesterone'],ohp:[3,2,'17-OHP'],a4:[3,3,'Androstenedione'],doc:[4,1,'DOC'],dcort:[4,2,'11-Deoxycortisol'],t:[4,3,'Testosterone'],e2:[4,4,'Estradiol'],cs:[5,1,'Corticosterone'],cort:[5,2,'Cortisol'],dht:[5,3,'DHT'],aldo:[6,1,'Aldosterone']};
+const EZ=[['e17a','17α',2,1,'h'],['e17a','17α',3,1,'h'],['e1720','17,20',2,2,'h'],['e1720','17,20',3,2,'h'],['e3b','3β',2,1,'v'],['e3b','3β',2,2,'v'],['e3b','3β',2,3,'v'],['e21','21',3,1,'v'],['e21','21',3,2,'v'],['e17b','17β3',3,3,'v'],['e11','11β',4,1,'v'],['e11','11β',4,2,'v'],['e5a','5α',4,3,'v'],['earo','arom',4,3,'h'],['','aldo syn',5,1,'v'],['','',1,1,'v']];
+const PE={
+e21:{c:'cah21',h:'21-Hydroxylase',up:['prog','ohp','ohpreg','dhea','a4','t'],dn:['doc','cs','aldo','dcort','cort'],x:'Both arms that need 21-hydroxylation stall: no cortisol, no aldosterone. ACTH climbs, 17-OHP piles up, and the overflow goes through 17,20-lyase to androgens.'},
+e11:{c:'cah11',h:'11β-Hydroxylase',up:['doc','dcort','ohp','dhea','a4','t'],dn:['cs','aldo','cort'],x:'DOC and 11-deoxycortisol accumulate. DOC is a mineralocorticoid, so salt is retained (hypertension, low K) while androgens rise.'},
+e17a:{c:'cyp17',h:'17α-Hydroxylase / 17,20-lyase (CYP17A1)',up:['preg','prog','doc','cs'],dn:['ohpreg','ohp','dcort','cort','dhea','a4','t','dht','e2','aldo'],x:'One enzyme, two steps: both the cortisol arm and the sex-steroid arm close. Everything piles into the mineralocorticoid arm: DOC and corticosterone rise (hypertension, low K, low renin); aldosterone is often low.'},
+e1720:{c:'cyp17',h:'17α-Hydroxylase / 17,20-lyase (CYP17A1)',up:['preg','prog','doc','cs'],dn:['ohpreg','ohp','dcort','cort','dhea','a4','t','dht','e2','aldo'],x:'The lyase steps (17-OH-pregnenolone → DHEA, 17-OHP → androstenedione) belong to the same enzyme as 17α-hydroxylase, so in this course both are lost together.'},
+e3b:{c:'hsd3',h:'3β-HSD type 2',up:['preg','ohpreg','dhea'],dn:['prog','ohp','doc','cs','aldo','dcort','cort','a4','t','dht','e2'],x:'Every Δ5 → Δ4 step stops, in adrenal and gonad. Cortisol, aldosterone and T all fall (salt-wasting, under-virilized 46,XY); DHEA builds up and can mildly virilize 46,XX.'},
+e17b:{c:'hsd17',h:'17β-HSD type 3',up:['a4','dhea'],dn:['t','dht','e2'],x:'Testicular androstenedione can’t become T. Adrenal steroids are untouched: normal cortisol, aldosterone and blood pressure.'},
+earo:{c:'',h:'Aromatase (CYP19A1)',up:['t','a4'],dn:['e2'],x:'Androgens can’t be converted to estrogens.'},
+estar:{c:'',h:'StAR / CYP11A1 (first step)',up:['chol'],dn:['preg','ohpreg','dhea','prog','ohp','a4','doc','dcort','t','e2','cs','cort','dht','aldo'],x:'Cholesterol can’t enter the pathway, so every adrenal and gonadal steroid falls.'},
+e5a:{c:'srd',h:'5α-Reductase type 2',up:['t'],dn:['dht'],x:'T is made normally (Wolffian ducts kept) but not converted to DHT, so the external genitalia and prostate under-virilize. T:DHT ≈14:1.'}};
+const PP={e21:['21-Hydroxylase deficiency CAH',['Most common CAH (90–95%).','46,XX: virilized genitalia with a uterus at birth.','Salt-wasting (~75%): adrenal crisis in the first weeks — vomiting, poor feeding, ↓Na, ↑K, hypoglycemia.','46,XY: typical genitalia; found by newborn screen or in crisis.','Non-classic form: later androgen excess that mimics PCOS (17-OHP separates them).']],e11:['11β-Hydroxylase deficiency CAH',['5–8% of CAH.','46,XX: virilized genitalia with a uterus at birth.','Hypertension and low potassium in infancy — no salt-wasting.','46,XY: typical male genitalia.']],e17a:['17α-Hydroxylase / 17,20-lyase deficiency',['Usually found in adolescence: no puberty (no breasts, primary amenorrhea) plus hypertension and low K.','46,XY: typical female genitalia, no uterus (AMH).','46,XX: typical genitalia, uterus present.','Corticosterone usually prevents adrenal crisis.']],e3b:['3β-HSD type 2 deficiency',['Newborn salt-wasting adrenal crisis in severe forms.','46,XY: typical female or indeterminate genitalia, inguinal testes / hernia.','46,XX: mild virilization or early puberty from ↑DHEA.','Milder 46,XY forms: decreased virilization and gynecomastia at puberty.']],e17b:['17β-HSD type 3 deficiency',['46,XY: typical female or atypical genitalia at birth.','Childhood inguinal hernia containing testes.','Virilizes at puberty.','Blood pressure, salt balance and cortisol are normal.']],e5a:['5α-Reductase type 2 deficiency',['46,XY: spectrum from typical female genitalia to hypospadias; often assigned female at birth.','Wolffian structures present; prostate small.','Virilizes at puberty with no breast development.','T:DHT ≈14:1.']],earo:['Placental aromatase deficiency',['A maternal/gestational source of androgen on the 46,XX side of the tree.','The placenta can’t convert androgens to estrogens, so androgens reach both the fetus and the mother.','46,XX infant: virilized genitalia with a uterus; the mother may virilize during pregnancy.','Infant adrenal labs are normal.']],estar:['Congenital lipoid adrenal hyperplasia',['Listed in the lecture among 46,XY causes (androgen synthesis); not covered in detail.','The very first step fails, so no steroid of any kind is made.']]};
+PP.e1720=PP.e17a;
+const pos=(r,c)=>`grid-row:${2*r};grid-column:${2*c-1}`;
+let g='<div class="hd" style="grid-row:1;grid-column:1">Mineralocorticoids</div><div class="hd" style="grid-row:1;grid-column:3">Glucocorticoids</div><div class="hd" style="grid-row:1;grid-column:5">Sex steroids</div>';
+for(const[k,[r,c,l]]of Object.entries(N))g+=`<div class="st" id="n-${k}" style="${pos(r,c)}">${l}</div>`;
+for(const[e,l,r,c,o]of EZ){if(!l)continue;const s=o==='h'?`grid-row:${2*r};grid-column:${2*c}`:`grid-row:${2*r+1};grid-column:${2*c-1}`;g+=`<div class="ez ${o==='v'?'v':''}" style="${s}">${e?`<button data-e="${e}" aria-pressed="false">${l}</button>`:`<i>${l}</i>`}</div>`}
+g+=`<div class="ez v" style="grid-row:3;grid-column:1"><button data-e="estar" aria-pressed="false">StAR / CYP11A1</button></div>`;
+$('#sg').innerHTML=g;
+function pick(e){const p=PE[e];document.querySelectorAll('.st').forEach(n=>n.classList.remove('up','dn'));p.up.forEach(k=>$('#n-'+k).classList.add('up'));p.dn.forEach(k=>$('#n-'+k).classList.add('dn'));
+ const grp=(e==='e17a'||e==='e1720')?['e17a','e1720']:[e];document.querySelectorAll('.ez button').forEach(b=>b.setAttribute('aria-pressed',grp.includes(b.dataset.e)));
+ const q=PP[e];$('#pinfo').innerHTML=`<h3>${q[0]}</h3><p class="note" style="margin:2px 0 10px">Blocked enzyme: ${p.h}</p><b>How it presents</b><ul style="margin:6px 0 12px;padding-left:20px">${q[1].map(x=>`<li>${x}</li>`).join('')}</ul><b>Why</b><p style="margin:4px 0 10px">${p.x}</p><p><b>Rises:</b> ${p.up.map(k=>N[k][2]).join(', ')}<br><b>Falls:</b> ${p.dn.map(k=>N[k][2]).join(', ')}</p>${p.c?`<button class="act" style="--k:var(--acc)" data-c="${p.c}">Open full profile</button>`:''}<div class="leg"><span class="u">Accumulates / rises</span><span class="d">Falls</span></div>`}
+$('#sg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.e)});
+$('#pinfo').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){det(b.dataset.c)}});
+
+/* timing */
+const TL=[['Birth and first weeks','Atypical genitalia, salt-wasting crisis, hypertension',['cah21','cah11','hsd3','mat','pgd','ovo','srd']],['Childhood','Inguinal hernia with a testis; short stature',['cais','hsd17','turner']],['Puberty','Primary amenorrhea, pubertal delay, or unexpected virilization',['cais','mrkh','swyer','cyp17','turner','kline','srd','hsd17']],['Adulthood','Infertility or early ovarian insufficiency',['sry','turner','kline']]];
+$('#tl').innerHTML=TL.map(([h,p,ids])=>`<div class="tc"><h3>${h}</h3><p>${p}</p>${ids.map(i=>`<button class="tag ${C[i].k}" data-id="${i}">${C[i].n.replace(/ \(.*\)/,'').replace(' CAH','')}</button>`).join('')}</div>`).join('');
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('.tag');if(b){det(b.dataset.id)}});
+
+/* contrasts */
+const CM={
+a:['21-OHD vs maternal androgen','21-Hydroxylase deficiency','Maternal / exogenous androgen','Identical at birth; 17-OHP is the branch point.',[['At birth','Virilized 46,XX, uterus present','Same — can look identical',0],['17-OHP','↑ (key marker)','Normal',1],['Electrolytes','Salt-wasting in ~75% (↓Na, ↑K)','Normal',1],['After delivery','Progresses: crisis risk, ongoing virilization','Stops; anatomy stays as at birth',0],['Treatment','Lifelong glucocorticoid ± mineralocorticoid','None for the infant',0],['History clue','Family history, consanguinity, Yup’ik ancestry','Maternal virilization, drug or cream exposure',0]]],
+b:['11β-OH vs 17α-OH','11β-Hydroxylase deficiency','17α-Hydroxylase deficiency','Both raise DOC; androgens go opposite ways.',[['Shared','DOC excess → hypertension, ↓K','DOC excess → hypertension, ↓K',0],['Androgens','↑ — virilizes 46,XX','↓ — 46,XY looks female; 46,XX has pubertal delay',1],['17-OHP','Can be ↑ (upstream of the block)','↓ (made by the missing enzyme)',1],['46,XY at birth','Typical male','Typical female, no uterus',0],['Usual presentation','Infancy: hypertension; virilized 46,XX at birth','Adolescence: no puberty plus hypertension',0]]],
+c:['CAIS vs MRKH','CAIS','MRKH','Same complaint, opposite karyotypes.',[['Shared','Breasts, no uterus, short vagina, primary amenorrhea','Same',0],['Karyotype','46,XY','46,XX',1],['Testosterone','Typical male range or higher','Typical female',1],['Gonads','Testes (abdominal, inguinal or labial)','Ovaries',0],['Pubic and axillary hair','Sparse or absent','Typical',0],['History','Earlier inguinal hernia repair','Cyclic pain if an obstructed horn (~10%)',0],['Extra imaging','—','Kidneys and spine',0]]],
+d:['5α-RD vs CAIS','5α-Reductase deficiency','CAIS','Both 46,XY with no uterus; the androgen receptor decides the rest.',[['Shared','46,XY, testes, no uterus (AMH)','Same',0],['Wolffian structures','Present — T works','Absent — no AR signaling',1],['Hormones','Typical T, low DHT (T:DHT ≈14:1)','T at or above male range',0],['Puberty','Virilizes: voice, muscle, male-pattern hair; no breasts','Breasts; sparse body hair',1],['Gonads','Leave options open; identity varies','Defer gonadectomy; >99% identify female',0]]],
+e:['5α-RD vs 17β-HSD3','5α-Reductase deficiency','17β-HSD3 deficiency','Both may be assigned female and virilize at puberty; the ratio tells them apart.',[['Blocked step','T → DHT','Androstenedione → T',0],['Lab pattern','High T:DHT (≈14:1)','High androstenedione, low T',1],['Fetal T','Typical','Low',0],['Wolffian structures','Present','Underdeveloped (course teaching point)',1],['Puberty','Virilizes','Virilizes',0]]],
+f:['Swyer vs CAIS','Swyer (complete gonadal dysgenesis)','CAIS','46,XY either way; the uterus tells you whether AMH was made.',[['Uterus','Present — no AMH','Absent — testes made AMH',1],['Gonads','Streak','Testes',0],['Testosterone','Low','Male range or higher',1],['Breasts at puberty','No (needs estrogen therapy)','Yes (aromatized T)',0],['Gonadectomy','Recommended — gonadoblastoma risk','Deferred until the person decides',0]]]};
+$('#ctabs').innerHTML=Object.entries(CM).map(([k,v])=>`<button class="tab" role="tab" data-c="${k}" aria-selected="false">${v[0]}</button>`).join('');
+function showC(k){const[,a,b,cap,rows]=CM[k];$('#cmp').innerHTML=`<table><caption><b>Branch point:</b> ${cap}</caption><thead><tr><th></th><th>${a}</th><th>${b}</th></tr></thead><tbody>${rows.map(([l,x,y,key])=>`<tr class="${key?'key':''}"><th scope="row">${l}</th><td>${x}</td><td>${y}</td></tr>`).join('')}</tbody></table>`;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.c===k))}
+$('#ctabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showC(b.dataset.c)});
+
+/* branch compare */
+const BL=BR.flatMap(c=>c.b.map(b=>({id:b[0],l:`${c.h} — ${b[1]}`,ids:b[2],k:c.k})));
+$('#bsel').innerHTML=BL.map(b=>`<option value="${b.id}">${b.l}</option>`).join('');
+function bt(){const b=BL.find(x=>x.id===$('#bsel').value);$('#btab').innerHTML=`<table class="bt ${b.k}"><thead><tr><th></th>${b.ids.map(i=>`<th>${C[i].n}</th>`).join('')}</tr></thead><tbody><tr><th>Deciding clue</th>${b.ids.map(i=>`<td><b>${C[i].clue}</b></td>`).join('')}</tr>${ST.map(([k,l])=>`<tr><th>${l}</th>${b.ids.map(i=>`<td>${C[i].st[k]}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+$('#bsel').addEventListener('change',bt);
+
+/* cases */
+const CS=[
+{s:'A 10-day-old (46,XX) is brought in vomiting and lethargic. The clitorophallus is 2.5 cm, the labioscrotal folds are fused and rugated with a single perineal opening, and no gonads are palpable. Na 126, K 6.8. Ultrasound shows a uterus.',q:'Most likely diagnosis?',o:[['cah21','21-Hydroxylase deficiency'],['cah11','11β-Hydroxylase deficiency'],['mat','Maternal androgen exposure'],['hsd3','3β-HSD2 deficiency'],['srd','5α-Reductase deficiency']],a:'cah21',e:'Virilized 46,XX with a uterus → androgen excess; salt loss → salt-wasting 21-OHD (~75% of cases). Expect ↑17-OHP. 11β-OH causes hypertension, not salt loss; maternal androgen leaves infant electrolytes normal; 3β-HSD2 can salt-waste but causes at most mild 46,XX virilization.'},
+{s:'A term 46,XX newborn has clitoromegaly and partial posterior labioscrotal fusion; a uterus is present. During pregnancy, the birthing parent developed new acne, chin hair and a deeper voice. On day 4 the infant’s 17-OHP, sodium and potassium are normal.',q:'Most likely cause?',o:[['mat','Maternal androgen (e.g., luteoma)'],['cah21','21-Hydroxylase deficiency'],['cah11','11β-Hydroxylase deficiency'],['sry','SRY translocation'],['ovo','Ovotesticular VSC']],a:'mat',e:'At birth this looks like CAH, but normal 17-OHP and electrolytes are the branch point. The exposure ended at delivery: no progression, no adrenal treatment.'},
+{s:'A 12-day-old with typical male genitalia (46,XY) is brought in with vomiting and weight loss. Na 127, K 6.6, glucose low. 17-OHP is markedly elevated.',q:'Why is he losing salt?',o:[['a','21-Hydroxylase is also needed on the path from progesterone to aldosterone'],['b','Excess androgens block renal sodium reabsorption'],['c','DOC excess causes natriuresis'],['d','The androgen receptor regulates the renal sodium channel'],['e','High 17-OHP is directly toxic to the kidney']],a:'a',e:'21-hydroxylase acts on progesterone (toward aldosterone) as well as 17-OHP (toward cortisol), so both fall. 46,XY infants have typical genitalia, so they’re found by newborn screen or in crisis. Treat with glucocorticoid + mineralocorticoid (plus sodium) and stress dosing.'},
+{s:'A 3-month-old (46,XX) was born with virilized genitalia and has a uterus. At follow-up her blood pressure is persistently high and potassium is 3.1.',q:'Which enzyme is deficient?',o:[['cah11','11β-Hydroxylase'],['cah21','21-Hydroxylase'],['cyp17','17α-Hydroxylase'],['hsd3','3β-HSD2'],['srd','5α-Reductase']],a:'cah11',e:'Virilization plus hypertension and low K → DOC excess with androgen excess = 11β-OH. 17α-OH also raises DOC but lowers androgens, so a 46,XX infant wouldn’t be virilized.'},
+{s:'A 16-year-old has never had a period. She has SMR 4 breasts, scant pubic and axillary hair, and a blind vagina about 4 cm long; no cervix is seen. She had an inguinal hernia repair at age 3.',q:'Which pair of tests best separates the two leading diagnoses?',o:[['a','Karyotype and testosterone'],['b','17-OHP and electrolytes'],['c','FSH and LH'],['d','Prolactin and TSH'],['e','Estradiol and progesterone']],a:'a',e:'Breasts + no uterus + short vagina = CAIS or MRKH. CAIS is 46,XY with male-range T (and the hernia repair hints at an inguinal testis); MRKH is 46,XX with typical female T.'},
+{s:'A 17-year-old has SMR 5 breasts and pubic hair, has never menstruated, and has monthly pelvic pain. Karyotype 46,XX; testosterone is in the typical female range. MRI shows no midline uterus, a small obstructed uterine horn, and a single kidney.',q:'Most likely diagnosis?',o:[['mrkh','MRKH (Müllerian agenesis)'],['cais','CAIS'],['swyer','Swyer syndrome'],['turner','Turner syndrome'],['cah21','Non-classic CAH']],a:'mrkh',e:'Typical ovaries (normal puberty, normal hormones), absent Müllerian structures, an obstructed functional horn (~10%) and a renal anomaly. Genetic children are possible with IVF and a gestational carrier.'},
+{s:'A 13-year-old assigned female at birth, with no genital atypia noted then, now has a deepening voice, chin hair and bilateral groin masses, and no breast development. Karyotype 46,XY; no uterus; seminal vesicles are seen on imaging. T is in the male range; T:DHT is 15:1.',q:'Most likely diagnosis?',o:[['srd','5α-Reductase deficiency'],['cais','CAIS'],['hsd17','17β-HSD3 deficiency'],['swyer','Swyer syndrome'],['cyp17','17α-Hydroxylase deficiency']],a:'srd',e:'Wolffian structures present (T works), high T:DHT, virilization at puberty, no breasts. CAIS would bring breasts and sparse body hair; 17β-HSD3 shows high androstenedione with low T.'},
+{s:'A 2-month-old with typical female genitalia has bilateral inguinal hernias; testes are found at repair. Karyotype 46,XY. Mini-puberty labs: androstenedione high, testosterone low. Cortisol, electrolytes and blood pressure are normal.',q:'Most likely diagnosis?',o:[['hsd17','17β-HSD3 deficiency'],['srd','5α-Reductase deficiency'],['cais','CAIS'],['hsd3','3β-HSD2 deficiency'],['cyp17','17α-Hydroxylase deficiency']],a:'hsd17',e:'High androstenedione with low T and an untouched adrenal (normal cortisol, salt and BP) points to the testicular 17β-HSD3 step. 3β-HSD2 would salt-waste; 17α-OH would cause hypertension; CAIS would have high T.'},
+{s:'A 16-year-old with typical female genitalia and normal height has no breast development and no periods. FSH and LH are high; estradiol and testosterone are low. Ultrasound shows a small uterus and no visible ovaries. Karyotype 46,XY.',q:'Best next management step?',o:[['a','Prophylactic gonadectomy, then estradiol (progestin added after menarche)'],['b','Observe for spontaneous puberty'],['c','Defer gonadectomy until adulthood'],['d','Glucocorticoid replacement'],['e','Testosterone therapy']],a:'a',e:'46,XY with a uterus and streak gonads = Swyer syndrome. Dysgenetic gonads carry a high gonadoblastoma risk, so gonadectomy is recommended — unlike CAIS, where it’s deferred.'},
+{s:'A 15-year-old (46,XX) has no breast development and has never menstruated. Blood pressure 152/96, K 2.9, renin low. Ultrasound shows a uterus.',q:'Most likely diagnosis?',o:[['cyp17','17α-Hydroxylase deficiency'],['cah11','11β-Hydroxylase deficiency'],['turner','Turner syndrome'],['swyer','Swyer syndrome'],['mrkh','MRKH']],a:'cyp17',e:'Hypertension and low K (DOC excess) with low sex steroids → no puberty. 11β-OH would have raised androgens and virilization at birth.'},
+{s:'A 14-year-old is below the 3rd percentile for height, has no breast development, and had a coarctation repair in infancy. FSH and LH are high; AMH is low.',q:'Most likely karyotype?',o:[['a','45,X'],['b','46,XY'],['c','47,XXY'],['d','46,XX'],['e','46,XX/46,XY']],a:'a',e:'Short stature, a left-heart lesion and hypergonadotropic hypogonadism = Turner syndrome. Check for Y chromatin: if present, gonadectomy for gonadoblastoma risk.'},
+{s:'A 30-year-old man being evaluated for infertility has typical male genitalia, body hair and musculature, and azoospermia. Karyotype 46,XX. Imaging shows no uterus.',q:'Why is there no uterus?',o:[['a','SRY-driven testes made AMH'],['b','Androgens caused Müllerian regression'],['c','A Müllerian field defect'],['d','21-Hydroxylase deficiency'],['e','Prenatal androgen exposure']],a:'a',e:'SRY translocated onto an X made the gonads testes. AMH, not androgen, removes the Müllerian ducts — androgens never remove a uterus (look at 46,XX CAH).'},
+{s:'A 17-year-old male is tall, with gynecomastia, small firm testes and little muscle development. Testosterone is low; FSH and LH are high.',q:'Most likely karyotype or cause?',o:[['a','47,XXY'],['b','46,XY with GnRH deficiency'],['c','45,X'],['d','46,XX, SRY positive'],['e','46,XY 5α-reductase deficiency']],a:'a',e:'Low T with high FSH/LH is primary (hypergonadotropic) hypogonadism: Klinefelter. GnRH deficiency (e.g., Kallmann) would have low FSH/LH.'},
+{s:'A newborn has indeterminate genitalia: asymmetric labioscrotal folds with a gonad palpable only on the right, and a hypoplastic uterus on ultrasound. Karyotype 46,XX; 17-OHP and electrolytes are normal.',q:'Most likely diagnosis?',o:[['ovo','Ovotesticular VSC'],['cah21','21-Hydroxylase deficiency'],['mat','Maternal androgen'],['swyer','Swyer syndrome'],['sry','SRY translocation with typical male anatomy']],a:'ovo',e:'Asymmetry (testicular tissue on one side), a hypoplastic uterus and a 46,XX karyotype — the most common karyotype in ovotesticular VSC. Normal adrenal labs argue against CAH.'}];
+let ci=0,R={};try{R=JSON.parse(localStorage.getItem('vsc-cases')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('vsc-cases',JSON.stringify(R))}catch(e){}}
+function dots(){$('#dots').innerHTML=CS.map((c,i)=>`<button class="dot ${R[i]===undefined?'':R[i]?'ok':'no'}" data-i="${i}" aria-current="${i===ci}" aria-label="Case ${i+1}">${i+1}</button>`).join('');$('#score').textContent=`${Object.values(R).filter(Boolean).length} / ${CS.length} correct`}
+function show(i){ci=i;const c=CS[i];$('#case').innerHTML=`<p class="q">Case ${i+1} of ${CS.length}</p><p class="stem">${c.s}</p><p class="q">${c.q}</p><div id="opts">${c.o.map(([v,t])=>`<button class="opt" data-v="${v}">${t}</button>`).join('')}</div><div id="fb"></div><div class="cnav"><button class="ghost" id="prev" ${i?'':'disabled'}>Previous</button><button id="next">${i<CS.length-1?'Next case':'Start over'}</button></div>`;dots()}
+$('#case').addEventListener('click',e=>{const o=e.target.closest('.opt');
+ if(o&&!o.disabled){const c=CS[ci],ok=o.dataset.v===c.a;R[ci]=ok;save();document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.v===c.a)b.classList.add('right')});if(!ok)o.classList.add('wrong');$('#fb').innerHTML=`<div class="fb"><b>${ok?'Right.':'Not quite.'}</b> ${c.e}</div>`;dots();return}
+ if(e.target.id==='next'){if(ci<CS.length-1)show(ci+1);else{R={};save();show(0)}}
+ if(e.target.id==='prev'&&ci)show(ci-1)});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b)show(+b.dataset.i)});
+
+/* mechanism maps v2: templates with fading */
+const W2=420,esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const wrap=(t,n)=>{const w=t.split(' '),o=[];let l='';for(const x of w){if((l+' '+x).trim().length>n&&l){o.push(l);l=x}else l=(l+' '+x).trim()}if(l)o.push(l);return o};
+/* template rows: [id,x,label,sub,opt] ; edges [from,to] */
+const TP={
+xy:{rows:[[['chr',215,'46,XY','']],[['sry',215,'SRY → testis forms','']],[['sert',95,'Sertoli cells',''],['leyd',300,'Leydig cells','']],[['amh',95,'AMH',''],['t',300,'Testosterone','']],[['mreg',60,'Müllerian ducts regress','no uterus, tubes, upper vagina'],['ar',165,'Androgen receptor',''],['dht',270,'DHT','5α-reductase'],['arom',370,'Aromatase → estradiol','',1]],[['wolf',95,'Wolffian ducts kept','epididymis, vas, seminal vesicles'],['ext',235,'Male genitalia, prostate','needs DHT'],['brx',370,'Breasts','',1]],[['pub',95,'Puberty: virilization',''],['sperm',235,'Spermatogenesis','']]],
+ e:[['chr','sry'],['sry','sert'],['sry','leyd'],['sert','amh'],['leyd','t'],['amh','mreg'],['t','ar'],['t','dht'],['t','arom'],['ar','wolf'],['ar','ext'],['dht','ext'],['arom','brx'],['wolf','pub'],['ext','sperm']]},
+xx:{rows:[[['chr',215,'46,XX','']],[['ov',215,'No SRY → ovary forms','WNT4, RSPO1, FOXL2']],[['noamh',60,'No AMH',''],['lowt',165,'Low androgen',''],['ugs',270,'Urogenital sinus',''],['e2',370,'Puberty: estradiol','']],[['tt',112,'Testicular tissue','some AMH and T',1,92],['xa',112,'Extra androgen','maternal or exogenous',1,92]],[['mull',60,'Müllerian ducts persist',''],['wreg',165,'Wolffian ducts regress',''],['lowv',270,'Lower vagina',''],['br',370,'Breasts','']],[['ut',60,'Uterus, tubes, upper vagina',''],['extf',165,'Female external genitalia','clitoris, labia'],['men',370,'Menses, ovulation','']]],
+ e:[['chr','ov'],['ov','noamh'],['ov','lowt'],['ov','ugs'],['ov','e2'],['noamh','mull'],['lowt','wreg'],['ugs','lowv'],['e2','br'],['mull','ut'],['lowt','extf'],['br','men'],['tt','mull'],['tt','extf'],['xa','extf']]}};
+/* steroid pathway template */
+const PN={chol:[0,0,'Cholesterol'],preg:[0,1,'Pregnenolone'],ohpreg:[1,1,'17-OH-pregnenolone'],dhea:[2,1,'DHEA'],prog:[0,2,'Progesterone'],ohp:[1,2,'17-OHP'],a4:[2,2,'Androstenedione'],doc:[0,3,'DOC'],dcort:[1,3,'11-Deoxycortisol'],t:[2,3,'Testosterone'],e2:[3,3,'Estradiol'],cs:[0,4,'Corticosterone'],cort:[1,4,'Cortisol'],dht:[2,4,'DHT'],aldo:[0,5,'Aldosterone']};
+const PEd=[['chol','preg','estar','StAR'],['preg','ohpreg','e17a','17α'],['ohpreg','dhea','e1720','17,20'],['prog','ohp','e17a','17α'],['ohp','a4','e1720','17,20'],['preg','prog','e3b','3β'],['ohpreg','ohp','e3b','3β'],['dhea','a4','e3b','3β'],['prog','doc','e21','21'],['ohp','dcort','e21','21'],['a4','t','e17b','17β3'],['doc','cs','e11','11β'],['dcort','cort','e11','11β'],['t','dht','e5a','5α'],['t','e2','earo','arom'],['cs','aldo','','aldo syn']];
+const ENZ={cah21:['e21'],cah11:['e11'],cyp17:['e17a','e1720'],hsd3:['e3b'],hsd17:['e17b'],srd:['e5a']};
+/* per-condition spec for templates: t, lab overrides, fade, part, chg, add, x */
+const MS={
+mat:{t:'xx',add:['xa'],chg:['extf'],lab:{extf:['External genitalia virilized','fusion if before ~12 wk']}},
+mrkh:{t:'xx',fade:['mull','ut'],lab:{mull:['Müllerian ducts','fail to form']}},
+sry:{t:'xy',lab:{chr:['46,XX + SRY on an X','paternal meiosis']},fade:['sperm']},
+swyer:{t:'xy',x:['sry'],lab:{sry:['Gonads fail → streak gonads','SRY in ~15%']},fade:['sert','leyd','amh','t','mreg','ar','dht','wolf','ext','pub','sperm']},
+pgd:{t:'xy',x:['sry'],lab:{sry:['Partial testis','abnormal development']},part:['sert','leyd','amh','t','mreg','wolf','ext','dht','ar'],fade:['pub','sperm']},
+cais:{t:'xy',x:['ar'],add:['arom','brx'],fade:['wolf','ext','pub','sperm'],chg:['t'],lab:{t:['Testosterone ↑','no AR feedback'],ar:['Androgen receptor','defective']}},
+turner:{t:'xx',lab:{chr:['45,X','~30% mosaic'],ov:['Ovary → streak','oocytes lost early']},part:['ov'],fade:['e2','br','men']},
+kline:{t:'xy',lab:{chr:['47,XXY','nondisjunction'],pub:['Puberty: incomplete','testes fail; ↓T'],brx:['Gynecomastia','↑SHBG, ↑E2:T']},part:['pub'],fade:['sperm'],add:['arom','brx']},
+ovo:{t:'xx',lab:{chr:['Usually 46,XX','also mosaic or 46,XY'],ov:['Ovotestis or ovary + testis',''],mull:['Müllerian ducts','partly regress'],ut:['Hypoplastic uterus',''],extf:['Indeterminate genitalia','asymmetric folds']},add:['tt'],part:['mull','ut'],chg:['extf']}};
+/* explanations: [state,label,text] state: x fade part chg add */
+const MX={
+cah21:[['x','Blocked: 21-hydroxylase (CYP21A2)','Both the mineralocorticoid and glucocorticoid arms need this step.'],['fade','Not made: DOC, corticosterone, aldosterone, 11-deoxycortisol, cortisol','No aldosterone → salt wasting and adrenal crisis in ~75%; no cortisol → no feedback → ↑ACTH.'],['add','Piles up: progesterone, 17-OHP (the marker), and androgens','ACTH pushes precursors through the only open route, 17,20-lyase, to androgens → 46,XX virilization.']],
+cah11:[['x','Blocked: 11β-hydroxylase (CYP11B1)','The last step to cortisol and to corticosterone/aldosterone.'],['fade','Not made: corticosterone, aldosterone, cortisol','Low cortisol → ↑ACTH drives everything upstream.'],['add','Piles up: DOC, 11-deoxycortisol, androgens','DOC is a mineralocorticoid → salt retention, hypertension, low K. Androgens virilize 46,XX.']],
+cyp17:[['x','Blocked: CYP17A1 (17α-hydroxylase and 17,20-lyase)','Every steroid that needs a 17-hydroxyl group is lost.'],['fade','Not made: 17-OH steroids, cortisol, all androgens and estrogens','No sex steroids → 46,XY looks female; no puberty in either karyotype. Aldosterone is often low too.'],['add','Piles up: progesterone, DOC, corticosterone','ACTH forces the mineralocorticoid arm: DOC → hypertension, low K, low renin. Corticosterone usually prevents crisis.']],
+hsd3:[['x','Blocked: 3β-HSD2 (HSD3B2)','Every Δ5 → Δ4 step, in adrenal and gonad.'],['fade','Not made: progesterone onward — aldosterone, cortisol, androstenedione, testosterone','Salt-wasting crisis; 46,XY under-virilized.'],['add','Piles up: pregnenolone, 17-OH-pregnenolone, DHEA','Excess DHEA can mildly virilize 46,XX.']],
+hsd17:[['x','Blocked: 17β-HSD3 (HSD17B3), in the testis','Androstenedione can’t become testosterone.'],['fade','Not made: testosterone, DHT, estradiol','Little fetal T → under-virilized genitalia (course point: Wolffian underdeveloped).'],['add','Piles up: androstenedione','The adrenal arms are untouched: normal cortisol, aldosterone and blood pressure. Virilizes at puberty.']],
+srd:[['x','Blocked: 5α-reductase type 2 (SRD5A2)','Testosterone can’t become DHT.'],['fade','Not made: DHT','External genitalia and prostate need DHT → atypical genitalia, small prostate.'],['add','Normal or high: testosterone','T alone keeps the Wolffian ducts and virilizes at puberty. T:DHT ≈14:1.']],
+mat:[['add','Added: androgen from outside the fetus','Maternal luteoma, adrenal or ovarian tumor, maternal CAH, placental aromatase deficiency, or a drug or cream.'],['chg','Changed: external genitalia virilized','Exposure before ~12 weeks → labioscrotal fusion; after → clitoromegaly only.'],['n','Nothing internal is missing','Ovaries, uterus, tubes and upper vagina form normally: androgens never remove Müllerian structures. Exposure stops at delivery; infant labs are normal.']],
+mrkh:[['fade','Missing: Müllerian ducts → uterus, tubes, upper vagina','The Müllerian ducts fail to form — a developmental field defect with no single cause (WNT4 in some; microarray finds deletions or duplications in some).'],['n','Still present: ovaries and lower vagina','Ovaries come from the gonadal ridge, so estradiol, breasts and puberty are typical. The lower vagina comes from the urogenital sinus: present but short.'],['fade','Result: primary amenorrhea','No uterus means no menses. ~10% have an obstructed functional horn with cyclic pain.']],
+sry:[['n','Everything in utero happens','SRY moved onto an X is enough to make a testis, so AMH, testosterone, DHT and male anatomy all follow.'],['fade','Missing: spermatogenesis','Found as adult infertility: azoospermia, mildly low T, high FSH/LH, with a 46,XX karyotype.']],
+swyer:[['x','Defect: the gonads never become working testes','Streak gonads (SRY mutation in ~15%; MAP3K1, DHH, NR5A1 and others).'],['fade','Missing: AMH → so Müllerian ducts do NOT regress','That is why a 46,XY person here has a uterus, tubes and upper vagina.'],['fade','Missing: testosterone and DHT','No Wolffian ducts, female external genitalia, no puberty. Gonadoblastoma risk → gonadectomy; estradiol then progestin.']],
+pgd:[['part','Partial: testis, AMH and testosterone','Some abnormal testicular tissue makes a little of each.'],['part','Result: mixed ducts and atypical genitalia','Partial Müllerian regression and partial Wolffian development; Müllerian structures may or may not be present.']],
+cais:[['x','Defect: androgen receptor (X-linked AR gene)','Testosterone is made — even more than usual, with no AR feedback — but can’t act.'],['n','Still happens: AMH → Müllerian regression','Sertoli cells don’t need the AR, so there is no uterus.'],['fade','Missing: Wolffian ducts, male genitalia, puberty virilization','Every testosterone and DHT effect needs the receptor: typical female genitalia, sparse pubic and axillary hair.'],['add','Added: aromatase → estradiol → breasts','High T is aromatized, so breasts develop: primary amenorrhea with breasts.']],
+turner:[['part','Partial: the ovaries form, then fail','Accelerated oocyte loss leaves streak ovaries; ~30% start puberty.'],['fade','Missing: estradiol at puberty → breasts, menses','Low estradiol and AMH, high FSH/LH: the most common cause of primary amenorrhea.'],['n','Still present: uterus, tubes, female genitalia','No AMH ever, so Müllerian structures are typical. Short stature, heart and kidney findings point to the diagnosis.']],
+kline:[['n','Everything in utero happens','Fetal testes make enough AMH and T: typical male anatomy at birth.'],['part','Partial: puberty','The testes fail at puberty: small and firm, low T and inhibin, high FSH/LH.'],['fade','Missing: spermatogenesis','Usually azoospermic; microfoci may allow sperm retrieval for IVF.'],['add','Added: gynecomastia','↑SHBG lowers free T and raises the estradiol:T ratio.']],
+ovo:[['add','Added: testicular tissue','Ovarian and testicular tissue in the same or opposite gonads (most often 46,XX: SRY on an X or pro-testis genes upregulated).'],['part','Partial: Müllerian regression → hypoplastic uterus','The testicular tissue makes some AMH.'],['chg','Changed: indeterminate genitalia','Some testosterone; asymmetric labioscrotal folds are a classic finding. Some later ovulate into a scrotal gonad (cyclic pain).']]};
+const SC={n:{s:'var(--ink)',o:.55,f:'var(--soft)'},fade:{s:'var(--mute)',o:.22,d:1},part:{s:'light-dark(#7c6f00,#d9c95a)',o:.8,d:1},chg:{s:'var(--up)',o:1},add:{s:'var(--up)',o:1},x:{s:'light-dark(#dc2626,#f87171)',o:1,d:1}};
+const AH=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>`;
+function boxSvg(x,y,w,h,st,t,s){const c=SC[st];let g=`<g opacity="${st==='fade'?.3:1}"><rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--card)"/><rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="6" fill="${st==='n'?'var(--soft)':c.s}" fill-opacity="${st==='n'?1:.13}" stroke="${c.s}" stroke-opacity="${c.o}" stroke-width="1.5" ${c.d?'stroke-dasharray="5 3"':''}/>`;
+ let ty=y+17;t.forEach(l=>{g+=`<text x="${x}" y="${ty}" font-size="12" font-weight="700" text-anchor="middle" fill="${st==='n'||st==='fade'?'currentColor':c.s}" ${st==='fade'?'text-decoration="line-through"':''}>${esc(l)}</text>`;ty+=13.5});
+ s.forEach(l=>{g+=`<text x="${x}" y="${ty-1}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">${esc(l)}</text>`;ty+=11.5});
+ if(st==='x')g+=`<path d="M${x+w/2-15} ${y+5} l8 8 m0 -8 l-8 8" stroke="${c.s}" stroke-width="2.4"/>`;return g+'</g>'}
+function tplSvg(id){const m=MS[id],T=TP[m.t],st={};const set=(a,v)=>(a||[]).forEach(k=>st[k]=v);set(m.fade,'fade');set(m.part,'part');set(m.chg,'chg');set(m.add,'add');set(m.x,'x');
+ const shown=k=>{const r=T.rows.flat().find(n=>n[0]===k);return r&&(!r[4]||(m.add||[]).includes(k))};
+ let y=8,out='',P={};T.rows.forEach(row=>{const items=row.filter(n=>shown(n[0]));if(!items.length)return;const xs=items.map(n=>n[1]).sort((a,b)=>a-b);let w=170;xs.forEach((x,k)=>{w=Math.min(w,2*Math.min(x,W2-x)-4);if(k)w=Math.min(w,x-xs[k-1]-10)});const n=Math.floor(w/6.4);
+  if(items.length===1&&items[0][5])w=items[0][5];const its=items.map(([k,x,l,s])=>{const L=(m.lab||{})[k];const tl=wrap(L?L[0]:l,n),sl=wrap(L?L[1]:s,n+3).filter(Boolean);return{k,x,tl,sl,h:10+tl.length*13.5+sl.length*11.5}});const H=Math.max(...its.map(i=>i.h));
+  its.forEach(i=>{P[i.k]={x:i.x,top:y,bot:y+i.h};out+=boxSvg(i.x,y,w,i.h,st[i.k]||'n',i.tl,i.sl)});y+=H+28});
+ let ed='';T.e.forEach(([a,b])=>{if(!P[a]||!P[b])return;const A=P[a],B=P[b],by=B.top-2,mid=by-11,f=st[b]==='fade'||st[a]==='fade';ed+=`<path d="${A.x===B.x?`M${A.x} ${A.bot} V${by}`:`M${A.x} ${A.bot} V${mid} H${B.x} V${by}`}" opacity="${f?.2:.75}" ${f?'stroke-dasharray="3 3"':''}/>`});
+ return `<svg viewBox="0 0 ${W2} ${y-18}" role="img" aria-label="Mechanism map: ${esc(C[id].n)}">${AH}<g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)">${ed}</g>${out}</svg>`}
+function pathSvg(id){const es=ENZ[id],p=PE[es[0]],dn=new Set(p.dn),up=new Set(p.up);const cx=[56,206,356,452],w=[100,100,100,64],PW=490,ry=r=>10+r*62,h=34;
+ let ed='',lab='',out='';PEd.forEach(([a,b,e,l])=>{const[A1,A2]=[PN[a],PN[b]];const blk=es.includes(e),f=dn.has(b);let d,lx,ly;
+  if(A1[1]===A2[1]){const x1=cx[A1[0]]+w[A1[0]]/2,x2=cx[A2[0]]-w[A2[0]]/2-2,yy=ry(A1[1])+h/2;d=`M${x1} ${yy} H${x2}`;lx=(x1+x2)/2;ly=yy-5}
+  else{const xx=cx[A1[0]],y1=ry(A1[1])+h,y2=ry(A2[1])-2;d=`M${xx} ${y1} V${y2}`;lx=xx+6;ly=(y1+y2)/2+4}
+  ed+=`<path d="${d}" opacity="${f||blk?.25:.7}" ${f||blk?'stroke-dasharray="3 3"':''}/>`;
+  const hz=A1[1]===A2[1];lab+=`<text x="${lx}" y="${ly}" font-size="10" font-weight="700" text-anchor="${hz?'middle':'start'}" fill="${blk?'light-dark(#dc2626,#f87171)':'currentColor'}" opacity="${blk?1:f?.3:.6}">${l}</text>`;
+  if(blk){const mx=hz?lx:cx[A1[0]],my=hz?ry(A1[1])+h/2:(ry(A1[1])+h+ry(A2[1]))/2;lab+=`<path d="M${mx-6} ${my-6} l12 12 m0 -12 l-12 12" stroke="light-dark(#dc2626,#f87171)" stroke-width="3"/>`}});
+ for(const[k,[c,r,l]]of Object.entries(PN)){const s=dn.has(k)?'fade':up.has(k)?'add':'n';out+=boxSvg(cx[c],ry(r),w[c],h,s,wrap(l,c===3?9:16),[])}
+ const hd=['Mineralocorticoid','Glucocorticoid','Sex steroids'].map((t,i)=>`<text x="${cx[i]}" y="${ry(6)-12}" font-size="10.5" text-anchor="middle" fill="currentColor" opacity=".6">${t}</text>`).join('');
+ return `<svg viewBox="0 0 ${PW} ${ry(6)-4}" role="img" aria-label="Steroid pathway with ${esc(C[id].n)}">${AH}<g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)">${ed}</g>${out}${lab}${hd}</svg>`}
+const MO=['cah21','cah11','cyp17','hsd3','hsd17','srd','mat','mrkh','sry','swyer','pgd','cais','turner','kline','ovo'];
+$('#mchips').innerHTML=MO.map(i=>`<button class="mchip ${C[i].k}" data-id="${i}" aria-pressed="false">${EI[i][0]}</button>`).join('');
+const MLAB={x:'Defect',fade:'Doesn’t happen',part:'Partial',chg:'Changed',add:'Increased / added',n:'Still happens'};
+function mshow(id){const enz=!!ENZ[id];$('#msvg').innerHTML=(enz?'<p class="mcap">Full steroid pathway — what isn’t made is faded</p>'+pathSvg(id):`<p class="mcap">Typical ${MS[id].t==='xy'?'46,XY':'46,XX'} development — what doesn’t happen is faded</p>`+tplSvg(id));
+ $('#mtxt').className=C[id].k;$('#mtxt').innerHTML=`<h3>${C[id].n}</h3><ul class="mx">${MX[id].map(([s,l,t])=>`<li class="s-${s}"><b>${l}</b>${t}</li>`).join('')}</ul><div class="clue"><b>Deciding clue.</b> ${C[id].clue}</div><button class="act" data-id="${id}">Open full profile</button><div class="mleg">${['x','fade','part','add','n'].map(k=>`<span class="s-${k}">${MLAB[k]}</span>`).join('')}</div>`;
+ document.querySelectorAll('.mchip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}
+$('#mchips').addEventListener('click',e=>{const b=e.target.closest('.mchip');if(b)mshow(b.dataset.id)});
+$('#mtxt').addEventListener('click',e=>{const b=e.target.closest('.act');if(b)det(b.dataset.id)});
+
+applyF();mshow('cah21');pick('e21');showC('a');bt();show(0);
+}
+</script>
+<script>
+(function(){
+  var ok=function(){document.body.classList.remove('locked');document.documentElement.classList.remove('lock-pending');try{localStorage.setItem('rdvsc-auth',String(Date.now()))}catch(e){}};
+  if(!document.body.classList.contains('locked'))return;
+  var u=document.getElementById('gUser'),p=document.getElementById('gPass'),err=document.getElementById('gErr');
+  var tryLogin=function(){ if(u.value.trim().toUpperCase()==='R&D'&&p.value==='MBBwasbetter')ok(); else{err.hidden=false;p.value='';p.focus();} };
+  document.getElementById('gBtn').addEventListener('click',tryLogin);
+  [u,p].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tryLogin();}})});
+  u.focus();
+})();
+</script>
+</body>
+</html>

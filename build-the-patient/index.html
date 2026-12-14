@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the patient</title>
+<meta name="claude:search" content="An interactive drag-and-drop exercise for medical students on variations in sex characteristics. Students build a patient profile for a named condition and developmental stage from shared clinical finding cards, diagnose a patient from findings, compare look-alike conditions side by side, and match findings to the hormone or process behind them. Teal and white clinical study-tool layout with a card pool and categorized drop zones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1618);--ink:light-dark(#10232a,#e4eff0);--mute:light-dark(#4a5f65,#9db2b7);--band:#0e3b43;--line:light-dark(#d3e1e3,#263c41);--soft:light-dark(#eef6f6,#132428);--card:light-dark(#ffffff,#10201f);--acc:light-dark(#d9411f,#ff7c5c);
+--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c62828,#f87171);--opt:light-dark(#1d4ed8,#93b4ff);--nd:light-dark(#6b6f2a,#d7d07a);--stg:light-dark(#a16207,#fbbf24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.1;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.cls body{font-size:20px}
+html.cls .card,html.cls .pc{font-size:18px}
+html.cls .help{display:none}
+</style>
+<style id="gate-css">
+body.locked>:not(#gate){display:none!important}
+#gate{display:none}
+body.locked #gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:32px max(16px,env(safe-area-inset-left,0px));background:#0e3b43;color:#e6f3f3;font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+#gate .gp{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}
+#gate h1{font:800 28px/1.1 Manrope,system-ui,sans-serif;color:#fff;margin:0}
+#gate .ey{font-size:14px;color:#b8d8da}
+#gate label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:#cfe6e7}
+#gate input{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #2f6670;border-radius:8px;background:#fff;color:#10232a}
+#gate input:focus-visible,#gate button:focus-visible{outline:3px solid #ffb39f;outline-offset:2px}
+#gate button{font:inherit;font-weight:700;background:#ffb39f;color:#0e3b43;border:0;border-radius:8px;padding:11px;min-height:44px;cursor:pointer}
+#gate .err{color:#ffb39f;font-weight:700;margin:0}
+</style>
+<script>try{var t=+localStorage.getItem('rdvsc-auth');if(!(t&&Date.now()-t<12*3600*1000))document.documentElement.classList.add('lock-pending')}catch(e){document.documentElement.classList.add('lock-pending')}</script>
+</head>
+<body>
+<div id="gate"><div class="gp">
+<div class="ey">R&amp;D 2026 · Variations in sex characteristics</div>
+<h1>Build the patient</h1>
+<p style="margin:0;color:#b8d8da">Sign in with the username and password from your course announcement.</p>
+<label for="gUser">Username<input id="gUser" type="text" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+<label for="gPass">Password<input id="gPass" type="password" autocomplete="current-password"></label>
+<p class="err" id="gErr" hidden>That username or password is not right. Check them and try again.</p>
+<button id="gBtn" type="button">Sign in</button>
+</div></div>
+<script>if(document.documentElement.classList.contains('lock-pending'))document.body.classList.add('locked');</script>
+
+
+<style>
+header{background:var(--band);color:#e6f3f3;padding:22px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(30px,4vw,44px);color:#fff;font-weight:800}
+header .sub{color:#b8d8da;margin:6px 0 0;max-width:68ch}
+.back{color:#b8d8da;font-size:15px;text-decoration:none;display:inline-block;margin-bottom:8px}
+.back:hover{color:#fff;text-decoration:underline}
+.tog{display:flex;flex-wrap:wrap;gap:8px}
+.tg{display:flex;align-items:center;gap:8px;background:#134850;border-radius:999px;padding:6px 14px;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:18px;height:18px;accent-color:#ffb39f}
+.prog{font-size:14.5px;color:#cfe6e7;margin-top:6px}
+.bar{height:8px;background:#134850;border-radius:99px;overflow:hidden;width:220px;margin-top:4px}
+.bar i{display:block;height:100%;background:#5fd3c2;width:0}
+nav.modes{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav.modes button{flex:none;background:none;border:0;color:#cfe6e7;padding:12px 16px;min-height:48px;font-weight:700;font-size:16px;border-radius:10px 10px 0 0;white-space:nowrap}
+nav.modes button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+<div class="wrap">
+<a class="back" id="back" href="../">← VSC study map</a>
+<div class="top">
+<div><h1>Build the patient</h1><p class="sub">Variations in sex characteristics. Assemble, diagnose and compare patients from shared clinical findings — then check your reasoning: finding → mechanism → pathway → diagnosis.</p></div>
+<div>
+<div class="tog">
+<label class="tg"><input type="checkbox" id="imm"> Immediate feedback</label>
+<label class="tg"><input type="checkbox" id="cls"> Classroom mode</label>
+</div>
+<div class="prog" id="prog"></div>
+</div>
+</div>
+<nav class="modes" role="tablist" aria-label="Learning modes">
+<button role="tab" id="t-build" aria-selected="true" data-m="build">Build the patient</button>
+<button role="tab" id="t-dx" aria-selected="false" data-m="dx">Diagnose the patient</button>
+<button role="tab" id="t-cmp" aria-selected="false" data-m="cmp">Compare patients</button>
+<button role="tab" id="t-phys" aria-selected="false" data-m="phys">Explain the physiology</button>
+</nav>
+</div>
+</header>
+
+<style>
+main{padding:22px 0 48px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:16px}
+#rand{align-self:flex-end}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--mute)}
+.fld select,.fld input{font-size:16px;font-weight:400;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;max-width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;min-height:44px;font-weight:700;font-size:15px}
+.b.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.b:disabled{opacity:.45;cursor:default}
+.help{color:var(--mute);font-size:15px;margin:0 0 14px;max-width:80ch}
+.two{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.6fr);gap:20px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+/* pool */
+.pool{background:var(--soft);border-radius:14px;padding:14px;position:sticky;top:10px;max-height:calc(100vh - 20px);display:flex;flex-direction:column}
+@media(max-width:860px){.pool{position:static;max-height:none}}
+.pool h2{font-size:18px;margin-bottom:8px}
+.cchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.cc{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;min-height:38px;font-size:14px;font-weight:600}
+.cc span{color:var(--mute);font-weight:400;font-size:12.5px}
+.cc[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.cc[aria-pressed=true] span{color:#b8d8da}
+.gt{display:flex;align-items:center;gap:8px;font-size:14.5px;margin:0 0 10px;min-height:32px}
+.gt input{width:18px;height:18px;accent-color:var(--band)}
+.ch{font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:700;color:var(--mute);margin:8px 0 0;padding:4px 2px;border-bottom:1px solid var(--line);position:sticky;top:-2px;background:var(--soft);z-index:1}
+.ch:first-child{margin-top:0}
+.cards{overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
+@media(max-width:860px){.cards{max-height:46vh}}
+.card{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;min-height:44px;font-size:15.5px;line-height:1.3}
+.card small{font-size:12.5px;color:var(--mute);flex:none;max-width:42%;text-align:right;line-height:1.2}
+.card:hover{border-color:var(--band)}
+.card[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.card.drag{opacity:.4}
+.addto{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 6px 10px}
+.addto button{border:1.5px solid var(--acc);color:var(--acc);background:var(--card);border-radius:8px;padding:6px 10px;min-height:40px;font-size:14px;font-weight:700}
+.empty{color:var(--mute);font-size:15px;padding:8px}
+</style>
+
+<style>
+/* profile */
+.pt{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.pt.over{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline;margin-bottom:12px}
+.ph h2{font-size:22px}
+.ph .st{color:var(--mute);font-size:15px}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.zone{border:1.5px dashed var(--line);border-radius:10px;padding:8px;min-height:76px;background:var(--bg)}
+.zone h3{font-size:13.5px;font-family:"Source Sans 3",sans-serif;font-weight:700;color:var(--mute);margin:0 0 6px}
+.zone.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.pc{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:7px 8px 7px 10px;margin-bottom:6px;font-size:15px;line-height:1.3}
+.pc .r{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.pc .x{border:0;background:none;width:32px;height:32px;min-width:32px;border-radius:6px;font-size:18px;line-height:1;color:var(--mute)}
+.pc .x:hover{background:var(--soft)}
+.pc .vd{display:block;font-size:13px;font-weight:700;color:var(--vc);margin-top:3px}
+.pc .why{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.pc .flag{display:block;font-size:13px;color:var(--stg);margin-top:3px}
+.v-core,.v-opt,.v-nd{--vc:var(--ok)}.v-inc,.v-stage,.v-sub,.v-un{--vc:var(--bad)}.v-miss{--vc:var(--opt)}.v-sup{--vc:var(--mute)}
+.pc[class*=v-]{border:2px solid var(--vc);background:color-mix(in srgb,var(--vc) 7%,var(--card))}
+.pc.v-miss,.pc.v-sup{border-style:dashed}
+.pc.v-sup{background:var(--card);opacity:.85}
+.res{border-radius:12px;background:var(--soft);padding:14px 16px;margin-bottom:14px}
+.res .big{font-family:Manrope,sans-serif;font-size:34px;font-weight:800}
+.res .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
+.res .legend{gap:8px 18px;font-size:15px}.res .legend span::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--vc);border-radius:4px;margin-right:6px;vertical-align:-2px}.res .legend .v-miss::before{border-style:dashed}
+.miss{margin:10px 0 0;padding-left:18px}
+.miss li{margin-bottom:6px;font-size:15px}
+.miss b{display:block}
+.hintbox{border-left:4px solid var(--stg);background:var(--soft);padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;font-size:15px}
+.reveal{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.reveal h3{font-size:16px;margin:0 0 4px}
+.reveal .miss{margin-bottom:10px}
+.reveal table{width:100%;border-collapse:collapse;font-size:15px}
+.reveal th,.reveal td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.reveal th{color:var(--mute);font-size:13.5px}
+.tagk{font-size:12px;font-weight:700;border-radius:99px;padding:1px 7px;border:1.5px solid var(--vc);color:var(--vc);white-space:nowrap}
+.refs{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.reveal td:nth-child(3){display:none}}
+</style>
+
+<style>
+/* diagnose / compare / physiology */
+.dxf{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chipf{background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:15.5px}
+.qrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-bottom:14px}
+.fb{border-radius:12px;padding:14px 16px;background:var(--soft);margin-top:14px}
+.fb b.okc{color:var(--ok)}.fb b.no{color:var(--bad)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.ccol{border:1.5px dashed var(--line);border-radius:12px;padding:10px;min-height:200px;background:var(--bg)}
+.ccol.over{border-color:var(--acc)}
+.ccol h3{font-size:17px;margin-bottom:2px}
+.ccol .st{font-size:13.5px;color:var(--mute);display:block;margin-bottom:8px}
+.ccol .sc{font-family:Manrope,sans-serif;font-weight:800;font-size:22px}
+.pq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.pq{grid-template-columns:minmax(0,1fr)}}
+.pq select{font-size:16px;padding:9px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);min-height:44px;width:100%}
+.pq .e{grid-column:1/-1;font-size:14.5px;color:var(--mute)}
+.pq.ok select{border-color:var(--ok)}.pq.no select{border-color:var(--bad)}
+.fac{border:1.5px solid var(--stg);border-radius:12px;padding:12px 16px;margin-top:20px;font-size:15px}
+.fac li{margin-bottom:6px}
+</style>
+<main>
+<div class="wrap" id="app" role="tabpanel"></div>
+<div class="wrap"><details class="help" style="margin-top:28px"><summary>For faculty: editing content</summary><p>All clinical content lives in <code>data.js</code>: finding cards, conditions, subtypes, stages, each card’s status, explanation and reference. The scoring rules live in <code>engine.js</code>. See <code>FACULTY_GUIDE.md</code> for step-by-step instructions. Add <code>#faculty</code> to this page’s address to see items flagged for faculty review.</p></details></div>
+</main>
+<p class="sr" aria-live="polite" id="say"></p>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var ok=function(){document.body.classList.remove('locked');document.documentElement.classList.remove('lock-pending');try{localStorage.setItem('rdvsc-auth',String(Date.now()))}catch(e){}};
+  if(!document.body.classList.contains('locked'))return;
+  var u=document.getElementById('gUser'),p=document.getElementById('gPass'),err=document.getElementById('gErr');
+  var tryLogin=function(){ if(u.value.trim().toUpperCase()==='R&D'&&p.value==='MBBwasbetter')ok(); else{err.hidden=false;p.value='';p.focus();} };
+  document.getElementById('gBtn').addEventListener('click',tryLogin);
+  [u,p].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tryLogin();}})});
+  u.focus();
+})();
+</script>
+</body>
+</html>
